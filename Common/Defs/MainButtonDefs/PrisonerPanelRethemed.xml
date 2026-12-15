@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <MainButtonDef>
+    <defName>PrisonersTab</defName>
+    <label>prisoners</label>
+    <description>Manage prisoners on the current map: overview cards, interactions, gene extraction policy and surgery policies.</description>
+    <workerClass>PrisonerPanelRethemed.UI.MainButtonWorker_Prisoners</workerClass>
+    <order>56</order>
+    <validWithoutMap>false</validWithoutMap>
+  </MainButtonDef>
+
+</Defs>

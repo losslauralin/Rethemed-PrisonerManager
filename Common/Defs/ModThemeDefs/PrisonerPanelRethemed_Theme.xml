@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    给 UI Rethemed - Core 的设置页用：本模组自己的配色与纹样。
+    玩家在 Core 设置 -> prisoner panel 里改，代码里用 Theme.ModColor / Theme.ModPattern 取。
+    <color> 写 ThemeColor 枚举名（Blue/Green/Yellow/Red...）或 RRGGBB，不是 Theme.Highlight* 属性名。
+  -->
+  <UIRethemed.Core.ModThemeDef>
+    <defName>PrisonerPanel_Theme</defName>
+    <label>prisoner panel</label>
+    <mod>loss.prisonerpanelrethemed</mod>
+    <icon>lock</icon>
+    <order>1000</order>
+    <description>The colours and pattern that belong to this mod's prisoner panel window.</description>
+    <usesCoreColors>true</usesCoreColors>
+
+    <colors>
+      <li>
+        <key>prisoner</key>
+        <label>Prisoner accent</label>
+        <description>The identifying colour of a prisoner: the prisoner cards and the detail header.</description>
+        <color>E8822A</color>
+      </li>
+    </colors>
+
+    <patterns>
+      <li>
+        <key>window</key>
+        <label>Window pattern</label>
+        <description>Pattern behind the prisoner panel window. Left unpicked, the window follows the theme's own pattern.</description>
+      </li>
+    </patterns>
+  </UIRethemed.Core.ModThemeDef>
+
+</Defs>

@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    只做 RimWorld 1.7（net10.0）。
+    必须放在 Source/ 下：RimWorld MCP 的 build_mod 只找 <mod>/Source/*.csproj。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>PrisonerPanelRethemed</AssemblyName>
+    <RootNamespace>PrisonerPanelRethemed</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.1.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <OutputPath>../1.7/Assemblies/</OutputPath>
+  </PropertyGroup>
+
+  <!-- 路径可用 -p:RimWorldDir=... / -p:WorkshopDir=... 覆盖 -->
+  <PropertyGroup>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">/home/loss/.local/share/Steam/steamapps/common/RimWorld</RimWorldDir>
+    <WorkshopDir Condition="'$(WorkshopDir)' == ''">/home/loss/.steam/steam/steamapps/workshop/content/294100</WorkshopDir>
+  </PropertyGroup>
+
+  <!-- Release 产物卫生：不带 deps.json、不带 pdb -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <!-- 1.7：游戏是 Waylith 移植版，核心程序集就装在安装根目录 -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)/UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 模组依赖（Workshop 目录）；都不复制 DLL 进产物 -->
+  <ItemGroup>
+    <!-- UI Rethemed - Core（Workshop 3832843406） -->
+    <Reference Include="UIRethemedCore">
+      <HintPath>$(WorkshopDir)/3832843406/Versions/1.7/Assemblies/UIRethemedCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Harmony（Workshop 2009463077），About.xml 里声明为 modDependencies -->
+    <Reference Include="0Harmony">
+      <HintPath>$(WorkshopDir)/2009463077/1.7/Assemblies/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

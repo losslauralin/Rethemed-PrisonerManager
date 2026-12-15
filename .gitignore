@@ -1,0 +1,16 @@
+# build output
+bin/
+obj/
+*.user
+.devenv/
+.direnv/
+result
+result-*
+
+# assemblies are produced by `direnv exec <repo> build-all`, not committed
+1.7/Assemblies/*.dll
+1.7/Assemblies/*.pdb
+1.7/Assemblies/*.deps.json
+
+# eta project memory / task state
+.eta/
