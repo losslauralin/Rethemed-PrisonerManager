@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <PrisonerPanel_Theme.label>囚犯面板</PrisonerPanel_Theme.label>
+  <PrisonerPanel_Theme.description>本模组囚犯面板窗口的配色与纹样。</PrisonerPanel_Theme.description>
+
+  <PrisonerPanel_Theme.colors.0.label>囚犯强调色</PrisonerPanel_Theme.colors.0.label>
+  <PrisonerPanel_Theme.colors.0.description>囚犯的标识色：用在囚犯卡片与详情页头部。</PrisonerPanel_Theme.colors.0.description>
+
+  <PrisonerPanel_Theme.patterns.0.label>窗口纹样</PrisonerPanel_Theme.patterns.0.label>
+  <PrisonerPanel_Theme.patterns.0.description>囚犯面板窗口背后的纹样。不选就跟随主题自己的纹样。</PrisonerPanel_Theme.patterns.0.description>
+
+</LanguageData>

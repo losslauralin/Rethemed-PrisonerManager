@@ -1,6 +1,214 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <PrisonerPanelRethemed.ModName>PrisonerPanelRethemed</PrisonerPanelRethemed.ModName>
+  <!-- 模组入口 -->
+  <PrisonerPanelRethemed.ModName>UI Rethemed - 囚犯面板</PrisonerPanelRethemed.ModName>
+  <PrisonerPanelRethemed.PartFailed>这个窗口的一个部件出错后被关掉了，可在 UI Rethemed - Core 的设置里重载。</PrisonerPanelRethemed.PartFailed>
+
+  <!-- 基因提取方案窗口 -->
+  <PrisonerPanelRethemed.Gene.Available>可选基因</PrisonerPanelRethemed.Gene.Available>
+  <PrisonerPanelRethemed.Gene.AvailablePart>可选基因</PrisonerPanelRethemed.Gene.AvailablePart>
+  <PrisonerPanelRethemed.Gene.Clear>清空</PrisonerPanelRethemed.Gene.Clear>
+  <PrisonerPanelRethemed.Gene.Done>完成</PrisonerPanelRethemed.Gene.Done>
+  <PrisonerPanelRethemed.Gene.NoBiotech>当前存档没有启用「生物科技」DLC，无法使用基因提取。</PrisonerPanelRethemed.Gene.NoBiotech>
+  <PrisonerPanelRethemed.Gene.NoGame>请先开始或载入游戏。</PrisonerPanelRethemed.Gene.NoGame>
+  <PrisonerPanelRethemed.Gene.NoMatch>没有匹配的基因。</PrisonerPanelRethemed.Gene.NoMatch>
+  <PrisonerPanelRethemed.Gene.NoneSelected>还没有选择基因，点击左侧的基因即可添加。</PrisonerPanelRethemed.Gene.NoneSelected>
+  <PrisonerPanelRethemed.Gene.RunningNote>匹配囚犯 {0} 人，空闲提取器 {1} 台</PrisonerPanelRethemed.Gene.RunningNote>
+  <PrisonerPanelRethemed.Gene.SearchHint>搜索基因</PrisonerPanelRethemed.Gene.SearchHint>
+  <PrisonerPanelRethemed.Gene.Selected>已选基因</PrisonerPanelRethemed.Gene.Selected>
+  <PrisonerPanelRethemed.Gene.SelectedCount>已选 {0} 个</PrisonerPanelRethemed.Gene.SelectedCount>
+  <PrisonerPanelRethemed.Gene.SelectedPart>已选基因</PrisonerPanelRethemed.Gene.SelectedPart>
+  <PrisonerPanelRethemed.Gene.SelectFirst>请先选择至少一个基因。</PrisonerPanelRethemed.Gene.SelectFirst>
+  <PrisonerPanelRethemed.Gene.Start>开始</PrisonerPanelRethemed.Gene.Start>
+  <PrisonerPanelRethemed.Gene.Stop>停止</PrisonerPanelRethemed.Gene.Stop>
+  <PrisonerPanelRethemed.Gene.StoppedNote>已停止，方案中已选 {0} 个基因</PrisonerPanelRethemed.Gene.StoppedNote>
+  <PrisonerPanelRethemed.Gene.TooNarrow>把窗口拉宽才能看到已选基因。</PrisonerPanelRethemed.Gene.TooNarrow>
+  <PrisonerPanelRethemed.Gene.WindowTitle>基因提取方案</PrisonerPanelRethemed.Gene.WindowTitle>
+
+  <!-- 囚犯互动默认设置窗口 -->
+  <PrisonerPanelRethemed.Interaction.ApplyNote>改动会立即应用到囚犯，没有保存按钮。</PrisonerPanelRethemed.Interaction.ApplyNote>
+  <PrisonerPanelRethemed.Interaction.ChooseRace>选择种族</PrisonerPanelRethemed.Interaction.ChooseRace>
+  <PrisonerPanelRethemed.Interaction.Done>完成</PrisonerPanelRethemed.Interaction.Done>
+  <PrisonerPanelRethemed.Interaction.Mode>模式</PrisonerPanelRethemed.Interaction.Mode>
+  <PrisonerPanelRethemed.Interaction.Mode.ByGender>按性别</PrisonerPanelRethemed.Interaction.Mode.ByGender>
+  <PrisonerPanelRethemed.Interaction.Mode.ByGender.Tip>每个性别各自使用一套默认互动模式。</PrisonerPanelRethemed.Interaction.Mode.ByGender.Tip>
+  <PrisonerPanelRethemed.Interaction.Mode.ByRace>按种族</PrisonerPanelRethemed.Interaction.Mode.ByRace>
+  <PrisonerPanelRethemed.Interaction.Mode.ByRaceAndGender>按种族和性别</PrisonerPanelRethemed.Interaction.Mode.ByRaceAndGender>
+  <PrisonerPanelRethemed.Interaction.Mode.ByRaceAndGender.Tip>每个种族的男性和女性分别使用一套默认互动模式。</PrisonerPanelRethemed.Interaction.Mode.ByRaceAndGender.Tip>
+  <PrisonerPanelRethemed.Interaction.Mode.ByRace.Tip>每个种族使用一套默认互动模式。</PrisonerPanelRethemed.Interaction.Mode.ByRace.Tip>
+  <PrisonerPanelRethemed.Interaction.Mode.EqualTreatment>一视同仁</PrisonerPanelRethemed.Interaction.Mode.EqualTreatment>
+  <PrisonerPanelRethemed.Interaction.Mode.EqualTreatment.Tip>所有囚犯都使用同一个默认互动模式。</PrisonerPanelRethemed.Interaction.Mode.EqualTreatment.Tip>
+  <PrisonerPanelRethemed.Interaction.Mode.Tip>新捕获的囚犯按什么规则套用默认互动模式。</PrisonerPanelRethemed.Interaction.Mode.Tip>
+  <PrisonerPanelRethemed.Interaction.NoGame>请先开始或载入游戏。</PrisonerPanelRethemed.Interaction.NoGame>
+  <PrisonerPanelRethemed.Interaction.NoModes>没有可用的互动模式。</PrisonerPanelRethemed.Interaction.NoModes>
+  <PrisonerPanelRethemed.Interaction.NoRaces>没有找到可用的种族。</PrisonerPanelRethemed.Interaction.NoRaces>
+  <PrisonerPanelRethemed.Interaction.NotSet>未设置</PrisonerPanelRethemed.Interaction.NotSet>
+  <PrisonerPanelRethemed.Interaction.Part.Choices>互动选项</PrisonerPanelRethemed.Interaction.Part.Choices>
+  <PrisonerPanelRethemed.Interaction.Part.Mode>互动模式</PrisonerPanelRethemed.Interaction.Part.Mode>
+  <PrisonerPanelRethemed.Interaction.WindowTitle>囚犯互动默认设置</PrisonerPanelRethemed.Interaction.WindowTitle>
+
+  <!-- 卡片式囚犯面板窗口 -->
+  <PrisonerPanelRethemed.Panel.BillCount>{0} 项手术</PrisonerPanelRethemed.Panel.BillCount>
+  <PrisonerPanelRethemed.Panel.Bleeding>正在流血</PrisonerPanelRethemed.Panel.Bleeding>
+  <PrisonerPanelRethemed.Panel.Breaking>越狱中</PrisonerPanelRethemed.Panel.Breaking>
+  <PrisonerPanelRethemed.Panel.CardsTitle>囚犯 {0} / {1}</PrisonerPanelRethemed.Panel.CardsTitle>
+  <PrisonerPanelRethemed.Panel.ChooseSurgery>选择手术方案</PrisonerPanelRethemed.Panel.ChooseSurgery>
+  <PrisonerPanelRethemed.Panel.CurrentSurgery>当前手术方案</PrisonerPanelRethemed.Panel.CurrentSurgery>
+  <PrisonerPanelRethemed.Panel.Details>详情</PrisonerPanelRethemed.Panel.Details>
+  <PrisonerPanelRethemed.Panel.Downed>倒地</PrisonerPanelRethemed.Panel.Downed>
+  <PrisonerPanelRethemed.Panel.Filter.Bloodfeed>汲血</PrisonerPanelRethemed.Panel.Filter.Bloodfeed>
+  <PrisonerPanelRethemed.Panel.Filter.Bloodfeed.Tip>只看开启了汲血的囚犯。</PrisonerPanelRethemed.Panel.Filter.Bloodfeed.Tip>
+  <PrisonerPanelRethemed.Panel.Filter.Breaking>越狱中</PrisonerPanelRethemed.Panel.Filter.Breaking>
+  <PrisonerPanelRethemed.Panel.Filter.Breaking.Tip>只看当前正在越狱的囚犯。</PrisonerPanelRethemed.Panel.Filter.Breaking.Tip>
+  <PrisonerPanelRethemed.Panel.Filter.GeneMatch>基因匹配</PrisonerPanelRethemed.Panel.Filter.GeneMatch>
+  <PrisonerPanelRethemed.Panel.Filter.GeneMatch.Tip>只看携带当前基因提取方案中某个基因的囚犯。</PrisonerPanelRethemed.Panel.Filter.GeneMatch.Tip>
+  <PrisonerPanelRethemed.Panel.Filter.HemogenFarm>血原质采集</PrisonerPanelRethemed.Panel.Filter.HemogenFarm>
+  <PrisonerPanelRethemed.Panel.Filter.HemogenFarm.Tip>只看开启了血原质采集的囚犯。</PrisonerPanelRethemed.Panel.Filter.HemogenFarm.Tip>
+  <PrisonerPanelRethemed.Panel.Filter.SurgeryPolicy>手术方案</PrisonerPanelRethemed.Panel.Filter.SurgeryPolicy>
+  <PrisonerPanelRethemed.Panel.Filter.SurgeryPolicy.Tip>只看已分配手术方案的囚犯。</PrisonerPanelRethemed.Panel.Filter.SurgeryPolicy.Tip>
+  <PrisonerPanelRethemed.Panel.Gene>基因</PrisonerPanelRethemed.Panel.Gene>
+  <PrisonerPanelRethemed.Panel.GeneBlocked>基因提取被阻断（异种胚复制中或异种胚休克中）。</PrisonerPanelRethemed.Panel.GeneBlocked>
+  <PrisonerPanelRethemed.Panel.GeneMatchCount>匹配基因 {0} 个</PrisonerPanelRethemed.Panel.GeneMatchCount>
+  <PrisonerPanelRethemed.Panel.GenePolicy>基因提取方案</PrisonerPanelRethemed.Panel.GenePolicy>
+  <PrisonerPanelRethemed.Panel.GeneRunning>基因提取进行中</PrisonerPanelRethemed.Panel.GeneRunning>
+  <PrisonerPanelRethemed.Panel.GeneStopped>基因提取已停止</PrisonerPanelRethemed.Panel.GeneStopped>
+  <PrisonerPanelRethemed.Panel.Guilty>有罪</PrisonerPanelRethemed.Panel.Guilty>
+  <PrisonerPanelRethemed.Panel.Health>健康状况</PrisonerPanelRethemed.Panel.Health>
+  <PrisonerPanelRethemed.Panel.HealthTip>总流血速率：{0}</PrisonerPanelRethemed.Panel.HealthTip>
+  <PrisonerPanelRethemed.Panel.Healthy>健康</PrisonerPanelRethemed.Panel.Healthy>
+  <PrisonerPanelRethemed.Panel.Info>打开信息卡</PrisonerPanelRethemed.Panel.Info>
+  <PrisonerPanelRethemed.Panel.InGameSelected>游戏中已选中</PrisonerPanelRethemed.Panel.InGameSelected>
+  <PrisonerPanelRethemed.Panel.Interaction>互动</PrisonerPanelRethemed.Panel.Interaction>
+  <PrisonerPanelRethemed.Panel.InteractionDefaults>互动默认设置</PrisonerPanelRethemed.Panel.InteractionDefaults>
+  <PrisonerPanelRethemed.Panel.Jump>跳到囚犯</PrisonerPanelRethemed.Panel.Jump>
+  <PrisonerPanelRethemed.Panel.ManagePolicies>管理方案</PrisonerPanelRethemed.Panel.ManagePolicies>
+  <PrisonerPanelRethemed.Panel.MatchedGenes>匹配基因</PrisonerPanelRethemed.Panel.MatchedGenes>
+  <PrisonerPanelRethemed.Panel.MedicalCare>医疗护理</PrisonerPanelRethemed.Panel.MedicalCare>
+  <PrisonerPanelRethemed.Panel.NoInteractions>这个囚犯没有可用的互动模式。</PrisonerPanelRethemed.Panel.NoInteractions>
+  <PrisonerPanelRethemed.Panel.NoMap>请在地图上打开这个面板。</PrisonerPanelRethemed.Panel.NoMap>
+  <PrisonerPanelRethemed.Panel.NoMatches>没有符合条件的囚犯。</PrisonerPanelRethemed.Panel.NoMatches>
+  <PrisonerPanelRethemed.Panel.NoMatchingGenes>没有匹配当前提取方案的基因。</PrisonerPanelRethemed.Panel.NoMatchingGenes>
+  <PrisonerPanelRethemed.Panel.NoPrisoners>这张地图上没有囚犯。</PrisonerPanelRethemed.Panel.NoPrisoners>
+  <PrisonerPanelRethemed.Panel.Part.Cards>囚犯卡片</PrisonerPanelRethemed.Panel.Part.Cards>
+  <PrisonerPanelRethemed.Panel.Part.Detail>囚犯详情</PrisonerPanelRethemed.Panel.Part.Detail>
+  <PrisonerPanelRethemed.Panel.ReadyToRecruit>可招募</PrisonerPanelRethemed.Panel.ReadyToRecruit>
+  <PrisonerPanelRethemed.Panel.SearchHint>搜索囚犯</PrisonerPanelRethemed.Panel.SearchHint>
+  <PrisonerPanelRethemed.Panel.SelectPrompt>选择一个囚犯查看详情。</PrisonerPanelRethemed.Panel.SelectPrompt>
+  <PrisonerPanelRethemed.Panel.Sort>排序</PrisonerPanelRethemed.Panel.Sort>
+  <PrisonerPanelRethemed.Panel.SortAsc>升序排列</PrisonerPanelRethemed.Panel.SortAsc>
+  <PrisonerPanelRethemed.Panel.SortDesc>降序排列</PrisonerPanelRethemed.Panel.SortDesc>
+  <PrisonerPanelRethemed.Panel.Sort.GeneMatch>基因匹配</PrisonerPanelRethemed.Panel.Sort.GeneMatch>
+  <PrisonerPanelRethemed.Panel.Sort.Name>名字</PrisonerPanelRethemed.Panel.Sort.Name>
+  <PrisonerPanelRethemed.Panel.Sort.Price>市场价值</PrisonerPanelRethemed.Panel.Sort.Price>
+  <PrisonerPanelRethemed.Panel.Sort.PrisonBreak>越狱</PrisonerPanelRethemed.Panel.Sort.PrisonBreak>
+  <PrisonerPanelRethemed.Panel.Sort.Resistance>抵抗</PrisonerPanelRethemed.Panel.Sort.Resistance>
+  <PrisonerPanelRethemed.Panel.Sort.Surgery>手术方案</PrisonerPanelRethemed.Panel.Sort.Surgery>
+  <PrisonerPanelRethemed.Panel.Status>状态</PrisonerPanelRethemed.Panel.Status>
+  <PrisonerPanelRethemed.Panel.StripAll>全部剥光</PrisonerPanelRethemed.Panel.StripAll>
+  <PrisonerPanelRethemed.Panel.StripAll.Tip>剥光当前显示的所有囚犯。</PrisonerPanelRethemed.Panel.StripAll.Tip>
+  <PrisonerPanelRethemed.Panel.Stripping>切换是否剥光这个囚犯。</PrisonerPanelRethemed.Panel.Stripping>
+  <PrisonerPanelRethemed.Panel.Surgery>手术</PrisonerPanelRethemed.Panel.Surgery>
+  <PrisonerPanelRethemed.Panel.SurgeryPolicies>手术方案</PrisonerPanelRethemed.Panel.SurgeryPolicies>
+  <PrisonerPanelRethemed.Panel.UnstripAll>取消全部剥光</PrisonerPanelRethemed.Panel.UnstripAll>
+  <PrisonerPanelRethemed.Panel.UnstripAll.Tip>让当前显示的所有囚犯重新穿上衣服。</PrisonerPanelRethemed.Panel.UnstripAll.Tip>
+  <PrisonerPanelRethemed.Panel.WindowTitle>囚犯面板</PrisonerPanelRethemed.Panel.WindowTitle>
+
+  <!-- 模组设置页（Core 的 SettingsCards） -->
+  <PrisonerPanelRethemed.Settings.DefaultBloodfeed>新囚犯默认开启汲血</PrisonerPanelRethemed.Settings.DefaultBloodfeed>
+  <PrisonerPanelRethemed.Settings.DefaultBloodfeed.Tip>囚犯被捕获时，自动为他们开启汲血。</PrisonerPanelRethemed.Settings.DefaultBloodfeed.Tip>
+  <PrisonerPanelRethemed.Settings.DefaultHemogenFarm>新囚犯默认开启血原质采集</PrisonerPanelRethemed.Settings.DefaultHemogenFarm>
+  <PrisonerPanelRethemed.Settings.DefaultHemogenFarm.Tip>囚犯被捕获时，自动为他们开启血原质采集。</PrisonerPanelRethemed.Settings.DefaultHemogenFarm.Tip>
+  <PrisonerPanelRethemed.Settings.Defaults>捕获默认值</PrisonerPanelRethemed.Settings.Defaults>
+  <PrisonerPanelRethemed.Settings.Defaults.Hint>这些只在捕获囚犯时生效，已有囚犯不受影响。</PrisonerPanelRethemed.Settings.Defaults.Hint>
+  <PrisonerPanelRethemed.Settings.DefaultsSummary.Off>关</PrisonerPanelRethemed.Settings.DefaultsSummary.Off>
+  <PrisonerPanelRethemed.Settings.DefaultsSummary.On>开</PrisonerPanelRethemed.Settings.DefaultsSummary.On>
+  <PrisonerPanelRethemed.Settings.TemplatePath>模板库文件</PrisonerPanelRethemed.Settings.TemplatePath>
+  <PrisonerPanelRethemed.Settings.TemplatePath.DefaultHint>默认：{0}</PrisonerPanelRethemed.Settings.TemplatePath.DefaultHint>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Hint>共享手术模板文件的路径</PrisonerPanelRethemed.Settings.TemplatePath.Hint>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Problem>模板文件路径不可用，请修改路径或重置为默认。</PrisonerPanelRethemed.Settings.TemplatePath.Problem>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Reset>重置为默认</PrisonerPanelRethemed.Settings.TemplatePath.Reset>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Reset.Nothing>已经是默认路径。</PrisonerPanelRethemed.Settings.TemplatePath.Reset.Nothing>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Reset.Tip>清除自定义路径，改用默认位置。</PrisonerPanelRethemed.Settings.TemplatePath.Reset.Tip>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Resolved>当前使用：{0}</PrisonerPanelRethemed.Settings.TemplatePath.Resolved>
+  <PrisonerPanelRethemed.Settings.Templates>手术模板库</PrisonerPanelRethemed.Settings.Templates>
+  <PrisonerPanelRethemed.Settings.Templates.Default>默认位置</PrisonerPanelRethemed.Settings.Templates.Default>
+
+  <!-- 手术方案编辑器、模板库与应用方式 -->
+  <PrisonerPanelRethemed.Surgery.ApplyMode>应用方式</PrisonerPanelRethemed.Surgery.ApplyMode>
+  <PrisonerPanelRethemed.SurgeryApplyMode.Append.Label>追加</PrisonerPanelRethemed.SurgeryApplyMode.Append.Label>
+  <PrisonerPanelRethemed.SurgeryApplyMode.Append.Tip>在现有手术清单上追加本方案的手术。</PrisonerPanelRethemed.SurgeryApplyMode.Append.Tip>
+  <PrisonerPanelRethemed.SurgeryApplyMode.PartialUpdate.Label>部分更新</PrisonerPanelRethemed.SurgeryApplyMode.PartialUpdate.Label>
+  <PrisonerPanelRethemed.SurgeryApplyMode.PartialUpdate.Tip>只更新本方案涉及的部位，其余保持不变。</PrisonerPanelRethemed.SurgeryApplyMode.PartialUpdate.Tip>
+  <PrisonerPanelRethemed.SurgeryApplyMode.ReplaceAll.Label>全部替换</PrisonerPanelRethemed.SurgeryApplyMode.ReplaceAll.Label>
+  <PrisonerPanelRethemed.SurgeryApplyMode.ReplaceAll.Tip>用本方案的手术替换现有的全部手术清单。</PrisonerPanelRethemed.SurgeryApplyMode.ReplaceAll.Tip>
+  <PrisonerPanelRethemed.Surgery.ApplyNote>应用方式决定如何处理囚犯已有的手术清单。</PrisonerPanelRethemed.Surgery.ApplyNote>
+  <PrisonerPanelRethemed.Surgery.AssignedPawns>已分配的囚犯</PrisonerPanelRethemed.Surgery.AssignedPawns>
+  <PrisonerPanelRethemed.Surgery.AssignedPawns.Tip>使用该方案的囚犯：{0} 人</PrisonerPanelRethemed.Surgery.AssignedPawns.Tip>
+  <PrisonerPanelRethemed.Surgery.ChooseRace>选择种族</PrisonerPanelRethemed.Surgery.ChooseRace>
+  <PrisonerPanelRethemed.Surgery.ChooseRace.Tip>选择本方案适用的种族。</PrisonerPanelRethemed.Surgery.ChooseRace.Tip>
+  <PrisonerPanelRethemed.Surgery.ClearInfo>这个方案会清空囚犯已有的全部手术清单。</PrisonerPanelRethemed.Surgery.ClearInfo>
+  <PrisonerPanelRethemed.Surgery.ClearPolicy>清空手术</PrisonerPanelRethemed.Surgery.ClearPolicy>
+  <PrisonerPanelRethemed.Surgery.DefaultTag>默认</PrisonerPanelRethemed.Surgery.DefaultTag>
+  <PrisonerPanelRethemed.Surgery.DefaultTag.Tip>新捕获的囚犯会自动套用这个方案。</PrisonerPanelRethemed.Surgery.DefaultTag.Tip>
+  <PrisonerPanelRethemed.Surgery.DeletePolicy>删除方案</PrisonerPanelRethemed.Surgery.DeletePolicy>
+  <PrisonerPanelRethemed.Surgery.DeletePolicy.Tip>删除选中的手术方案。</PrisonerPanelRethemed.Surgery.DeletePolicy.Tip>
+  <PrisonerPanelRethemed.Surgery.DeleteReportBase>内置方案不能删除。</PrisonerPanelRethemed.Surgery.DeleteReportBase>
+  <PrisonerPanelRethemed.Surgery.DeleteReportDefault>默认方案不能删除，请先把其他方案设为默认。</PrisonerPanelRethemed.Surgery.DeleteReportDefault>
+  <PrisonerPanelRethemed.Surgery.DeleteReportInUse>仍有囚犯在使用：{0}。请先取消分配再删除。</PrisonerPanelRethemed.Surgery.DeleteReportInUse>
+  <PrisonerPanelRethemed.Surgery.Filter.AllMods>全部 Mod</PrisonerPanelRethemed.Surgery.Filter.AllMods>
+  <PrisonerPanelRethemed.Surgery.Filter.AllParts>全部部位</PrisonerPanelRethemed.Surgery.Filter.AllParts>
+  <PrisonerPanelRethemed.Surgery.Filter.Mod>按 Mod 筛选</PrisonerPanelRethemed.Surgery.Filter.Mod>
+  <PrisonerPanelRethemed.Surgery.Filter.ModTip>只显示来自某一个 Mod 的手术。</PrisonerPanelRethemed.Surgery.Filter.ModTip>
+  <PrisonerPanelRethemed.Surgery.Filter.ModTitle>按 Mod 筛选</PrisonerPanelRethemed.Surgery.Filter.ModTitle>
+  <PrisonerPanelRethemed.Surgery.Filter.Part>按部位筛选</PrisonerPanelRethemed.Surgery.Filter.Part>
+  <PrisonerPanelRethemed.Surgery.Filter.PartTip>只显示针对某一个部位的手术。</PrisonerPanelRethemed.Surgery.Filter.PartTip>
+  <PrisonerPanelRethemed.Surgery.Filter.PartTitle>按部位筛选</PrisonerPanelRethemed.Surgery.Filter.PartTitle>
+  <PrisonerPanelRethemed.Surgery.Filter.Vanilla>原版</PrisonerPanelRethemed.Surgery.Filter.Vanilla>
+  <PrisonerPanelRethemed.Surgery.LoadTemplate>加载模板</PrisonerPanelRethemed.Surgery.LoadTemplate>
+  <PrisonerPanelRethemed.Surgery.LoadTemplate.Tip>把保存的模板导入为一个新方案。</PrisonerPanelRethemed.Surgery.LoadTemplate.Tip>
+  <PrisonerPanelRethemed.Surgery.NameHint>方案名称</PrisonerPanelRethemed.Surgery.NameHint>
+  <PrisonerPanelRethemed.Surgery.NewPolicy>新建方案</PrisonerPanelRethemed.Surgery.NewPolicy>
+  <PrisonerPanelRethemed.Surgery.NewPolicy.Tip>创建一个空白的手术方案。</PrisonerPanelRethemed.Surgery.NewPolicy.Tip>
+  <PrisonerPanelRethemed.Surgery.NoGame>请先开始或载入游戏。</PrisonerPanelRethemed.Surgery.NoGame>
+  <PrisonerPanelRethemed.Surgery.NoneInfo>未分配手术方案，健康页里手动安排的手术保持不变。</PrisonerPanelRethemed.Surgery.NoneInfo>
+  <PrisonerPanelRethemed.Surgery.NoneSelected>还没有选择手术。</PrisonerPanelRethemed.Surgery.NoneSelected>
+  <PrisonerPanelRethemed.Surgery.NoOptions>没有匹配的手术。</PrisonerPanelRethemed.Surgery.NoOptions>
+  <PrisonerPanelRethemed.Surgery.Operations>手术列表</PrisonerPanelRethemed.Surgery.Operations>
+  <PrisonerPanelRethemed.Surgery.Part.Editor>手术方案编辑器</PrisonerPanelRethemed.Surgery.Part.Editor>
+  <PrisonerPanelRethemed.Surgery.Part.Operations>手术列表</PrisonerPanelRethemed.Surgery.Part.Operations>
+  <PrisonerPanelRethemed.Surgery.Part.Policies>手术方案</PrisonerPanelRethemed.Surgery.Part.Policies>
+  <PrisonerPanelRethemed.Surgery.Part.Selected>已选手术</PrisonerPanelRethemed.Surgery.Part.Selected>
+  <PrisonerPanelRethemed.Surgery.Part.Templates>手术模板</PrisonerPanelRethemed.Surgery.Part.Templates>
+  <PrisonerPanelRethemed.Surgery.Policies>方案</PrisonerPanelRethemed.Surgery.Policies>
+  <PrisonerPanelRethemed.Surgery.PolicyTitle>手术方案 </PrisonerPanelRethemed.Surgery.PolicyTitle>
+  <PrisonerPanelRethemed.Surgery.RacePruned>换种族后，部分手术因该种族没有对应部位而被移除。</PrisonerPanelRethemed.Surgery.RacePruned>
+  <PrisonerPanelRethemed.Surgery.Remove>移除</PrisonerPanelRethemed.Surgery.Remove>
+  <PrisonerPanelRethemed.Surgery.Remove.Tip>从方案中移除这个手术。</PrisonerPanelRethemed.Surgery.Remove.Tip>
+  <PrisonerPanelRethemed.Surgery.SaveTemplate>保存模板</PrisonerPanelRethemed.Surgery.SaveTemplate>
+  <PrisonerPanelRethemed.Surgery.SaveTemplate.Tip>把选中的方案保存为可复用的模板。</PrisonerPanelRethemed.Surgery.SaveTemplate.Tip>
+  <PrisonerPanelRethemed.Surgery.SearchHint>搜索手术</PrisonerPanelRethemed.Surgery.SearchHint>
+  <PrisonerPanelRethemed.Surgery.Selected>已选手术</PrisonerPanelRethemed.Surgery.Selected>
+  <PrisonerPanelRethemed.Surgery.SetDefault>设为默认</PrisonerPanelRethemed.Surgery.SetDefault>
+  <PrisonerPanelRethemed.Surgery.SetDefault.Tip>新捕获的囚犯会自动套用这个方案。</PrisonerPanelRethemed.Surgery.SetDefault.Tip>
+  <PrisonerPanelRethemed.Surgery.Templates>模板</PrisonerPanelRethemed.Surgery.Templates>
+  <PrisonerPanelRethemed.Surgery.Templates.Delete>删除模板</PrisonerPanelRethemed.Surgery.Templates.Delete>
+  <PrisonerPanelRethemed.Surgery.Templates.DeleteConfirm>确定删除模板「{0}」？</PrisonerPanelRethemed.Surgery.Templates.DeleteConfirm>
+  <PrisonerPanelRethemed.Surgery.Templates.Delete.Tip>从模板库中删除这个模板。</PrisonerPanelRethemed.Surgery.Templates.Delete.Tip>
+  <PrisonerPanelRethemed.Surgery.Templates.Empty>还没有保存的模板。</PrisonerPanelRethemed.Surgery.Templates.Empty>
+  <PrisonerPanelRethemed.Surgery.Templates.Load>加载</PrisonerPanelRethemed.Surgery.Templates.Load>
+  <PrisonerPanelRethemed.Surgery.Templates.LoadFailed>读取手术模板库失败，请查看日志。</PrisonerPanelRethemed.Surgery.Templates.LoadFailed>
+  <PrisonerPanelRethemed.Surgery.Templates.NameHint>模板名称</PrisonerPanelRethemed.Surgery.Templates.NameHint>
+  <PrisonerPanelRethemed.Surgery.Templates.NeedName>请先输入模板名称。</PrisonerPanelRethemed.Surgery.Templates.NeedName>
+  <PrisonerPanelRethemed.Surgery.Templates.Overwrite>覆盖</PrisonerPanelRethemed.Surgery.Templates.Overwrite>
+  <PrisonerPanelRethemed.Surgery.Templates.RaceMissing>模板中的种族不可用，已按默认种族导入。</PrisonerPanelRethemed.Surgery.Templates.RaceMissing>
+  <PrisonerPanelRethemed.Surgery.Templates.RecipesMissing>模板中有 {0} 个手术已不存在，已跳过。</PrisonerPanelRethemed.Surgery.Templates.RecipesMissing>
+  <PrisonerPanelRethemed.Surgery.Templates.Save>保存</PrisonerPanelRethemed.Surgery.Templates.Save>
+  <PrisonerPanelRethemed.Surgery.Templates.Saved>模板已保存。</PrisonerPanelRethemed.Surgery.Templates.Saved>
+  <PrisonerPanelRethemed.Surgery.Templates.SaveFailed>写入手术模板库失败，请查看日志。</PrisonerPanelRethemed.Surgery.Templates.SaveFailed>
+  <PrisonerPanelRethemed.Surgery.Templates.SearchHint>搜索模板</PrisonerPanelRethemed.Surgery.Templates.SearchHint>
+  <PrisonerPanelRethemed.Surgery.Templates.Tip>打开手术模板库。</PrisonerPanelRethemed.Surgery.Templates.Tip>
+  <PrisonerPanelRethemed.Surgery.Templates.Title>手术模板</PrisonerPanelRethemed.Surgery.Templates.Title>
+  <PrisonerPanelRethemed.Surgery.WindowTitle>手术方案</PrisonerPanelRethemed.Surgery.WindowTitle>
 
 </LanguageData>

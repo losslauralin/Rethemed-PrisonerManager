@@ -1,6 +1,214 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <PrisonerPanelRethemed.ModName>PrisonerPanelRethemed</PrisonerPanelRethemed.ModName>
+  <!-- Mod entry -->
+  <PrisonerPanelRethemed.ModName>UI Rethemed - Prisoner Panel</PrisonerPanelRethemed.ModName>
+  <PrisonerPanelRethemed.PartFailed>One part of this window is off after an error. Reload it in UI Rethemed - Core's settings.</PrisonerPanelRethemed.PartFailed>
+
+  <!-- Gene extraction policy window -->
+  <PrisonerPanelRethemed.Gene.Available>Available genes</PrisonerPanelRethemed.Gene.Available>
+  <PrisonerPanelRethemed.Gene.AvailablePart>Available genes</PrisonerPanelRethemed.Gene.AvailablePart>
+  <PrisonerPanelRethemed.Gene.Clear>Clear</PrisonerPanelRethemed.Gene.Clear>
+  <PrisonerPanelRethemed.Gene.Done>Done</PrisonerPanelRethemed.Gene.Done>
+  <PrisonerPanelRethemed.Gene.NoBiotech>Biotech is not active in this game, so gene extraction is unavailable.</PrisonerPanelRethemed.Gene.NoBiotech>
+  <PrisonerPanelRethemed.Gene.NoGame>Start or load a game first.</PrisonerPanelRethemed.Gene.NoGame>
+  <PrisonerPanelRethemed.Gene.NoMatch>No genes match the search.</PrisonerPanelRethemed.Gene.NoMatch>
+  <PrisonerPanelRethemed.Gene.NoneSelected>No genes selected yet. Click a gene on the left to add it.</PrisonerPanelRethemed.Gene.NoneSelected>
+  <PrisonerPanelRethemed.Gene.RunningNote>{0} matching prisoners, {1} free extractors</PrisonerPanelRethemed.Gene.RunningNote>
+  <PrisonerPanelRethemed.Gene.SearchHint>Search genes</PrisonerPanelRethemed.Gene.SearchHint>
+  <PrisonerPanelRethemed.Gene.Selected>Selected genes</PrisonerPanelRethemed.Gene.Selected>
+  <PrisonerPanelRethemed.Gene.SelectedCount>{0} selected</PrisonerPanelRethemed.Gene.SelectedCount>
+  <PrisonerPanelRethemed.Gene.SelectedPart>Selected genes</PrisonerPanelRethemed.Gene.SelectedPart>
+  <PrisonerPanelRethemed.Gene.SelectFirst>Select at least one gene first.</PrisonerPanelRethemed.Gene.SelectFirst>
+  <PrisonerPanelRethemed.Gene.Start>Start</PrisonerPanelRethemed.Gene.Start>
+  <PrisonerPanelRethemed.Gene.Stop>Stop</PrisonerPanelRethemed.Gene.Stop>
+  <PrisonerPanelRethemed.Gene.StoppedNote>Stopped, {0} genes in the policy</PrisonerPanelRethemed.Gene.StoppedNote>
+  <PrisonerPanelRethemed.Gene.TooNarrow>Widen the window to see the selected genes.</PrisonerPanelRethemed.Gene.TooNarrow>
+  <PrisonerPanelRethemed.Gene.WindowTitle>Gene extraction policy</PrisonerPanelRethemed.Gene.WindowTitle>
+
+  <!-- Prisoner interaction defaults window -->
+  <PrisonerPanelRethemed.Interaction.ApplyNote>Changes apply to prisoners immediately; there is no save button.</PrisonerPanelRethemed.Interaction.ApplyNote>
+  <PrisonerPanelRethemed.Interaction.ChooseRace>Choose race</PrisonerPanelRethemed.Interaction.ChooseRace>
+  <PrisonerPanelRethemed.Interaction.Done>Done</PrisonerPanelRethemed.Interaction.Done>
+  <PrisonerPanelRethemed.Interaction.Mode>Mode</PrisonerPanelRethemed.Interaction.Mode>
+  <PrisonerPanelRethemed.Interaction.Mode.ByGender>By gender</PrisonerPanelRethemed.Interaction.Mode.ByGender>
+  <PrisonerPanelRethemed.Interaction.Mode.ByGender.Tip>Each gender has its own default interaction mode.</PrisonerPanelRethemed.Interaction.Mode.ByGender.Tip>
+  <PrisonerPanelRethemed.Interaction.Mode.ByRace>By race</PrisonerPanelRethemed.Interaction.Mode.ByRace>
+  <PrisonerPanelRethemed.Interaction.Mode.ByRaceAndGender>By race and gender</PrisonerPanelRethemed.Interaction.Mode.ByRaceAndGender>
+  <PrisonerPanelRethemed.Interaction.Mode.ByRaceAndGender.Tip>Each race and gender combination has its own default interaction mode.</PrisonerPanelRethemed.Interaction.Mode.ByRaceAndGender.Tip>
+  <PrisonerPanelRethemed.Interaction.Mode.ByRace.Tip>Each race has its own default interaction mode.</PrisonerPanelRethemed.Interaction.Mode.ByRace.Tip>
+  <PrisonerPanelRethemed.Interaction.Mode.EqualTreatment>Equal treatment</PrisonerPanelRethemed.Interaction.Mode.EqualTreatment>
+  <PrisonerPanelRethemed.Interaction.Mode.EqualTreatment.Tip>Every prisoner gets the same default interaction mode.</PrisonerPanelRethemed.Interaction.Mode.EqualTreatment.Tip>
+  <PrisonerPanelRethemed.Interaction.Mode.Tip>How default interaction modes are picked for newly captured prisoners.</PrisonerPanelRethemed.Interaction.Mode.Tip>
+  <PrisonerPanelRethemed.Interaction.NoGame>Start or load a game first.</PrisonerPanelRethemed.Interaction.NoGame>
+  <PrisonerPanelRethemed.Interaction.NoModes>No interaction modes are available.</PrisonerPanelRethemed.Interaction.NoModes>
+  <PrisonerPanelRethemed.Interaction.NoRaces>No playable races found.</PrisonerPanelRethemed.Interaction.NoRaces>
+  <PrisonerPanelRethemed.Interaction.NotSet>Not set</PrisonerPanelRethemed.Interaction.NotSet>
+  <PrisonerPanelRethemed.Interaction.Part.Choices>Interaction choices</PrisonerPanelRethemed.Interaction.Part.Choices>
+  <PrisonerPanelRethemed.Interaction.Part.Mode>Interaction mode</PrisonerPanelRethemed.Interaction.Part.Mode>
+  <PrisonerPanelRethemed.Interaction.WindowTitle>Prisoner interaction defaults</PrisonerPanelRethemed.Interaction.WindowTitle>
+
+  <!-- Card-based prisoner panel window -->
+  <PrisonerPanelRethemed.Panel.BillCount>{0} bills</PrisonerPanelRethemed.Panel.BillCount>
+  <PrisonerPanelRethemed.Panel.Bleeding>Bleeding</PrisonerPanelRethemed.Panel.Bleeding>
+  <PrisonerPanelRethemed.Panel.Breaking>Breaking out</PrisonerPanelRethemed.Panel.Breaking>
+  <PrisonerPanelRethemed.Panel.CardsTitle>Prisoners {0} / {1}</PrisonerPanelRethemed.Panel.CardsTitle>
+  <PrisonerPanelRethemed.Panel.ChooseSurgery>Choose surgery policy</PrisonerPanelRethemed.Panel.ChooseSurgery>
+  <PrisonerPanelRethemed.Panel.CurrentSurgery>Current surgery policy</PrisonerPanelRethemed.Panel.CurrentSurgery>
+  <PrisonerPanelRethemed.Panel.Details>Details</PrisonerPanelRethemed.Panel.Details>
+  <PrisonerPanelRethemed.Panel.Downed>Downed</PrisonerPanelRethemed.Panel.Downed>
+  <PrisonerPanelRethemed.Panel.Filter.Bloodfeed>Bloodfeed</PrisonerPanelRethemed.Panel.Filter.Bloodfeed>
+  <PrisonerPanelRethemed.Panel.Filter.Bloodfeed.Tip>Only prisoners with bloodfeeding switched on.</PrisonerPanelRethemed.Panel.Filter.Bloodfeed.Tip>
+  <PrisonerPanelRethemed.Panel.Filter.Breaking>Breaking out</PrisonerPanelRethemed.Panel.Filter.Breaking>
+  <PrisonerPanelRethemed.Panel.Filter.Breaking.Tip>Only prisoners who are breaking out right now.</PrisonerPanelRethemed.Panel.Filter.Breaking.Tip>
+  <PrisonerPanelRethemed.Panel.Filter.GeneMatch>Gene match</PrisonerPanelRethemed.Panel.Filter.GeneMatch>
+  <PrisonerPanelRethemed.Panel.Filter.GeneMatch.Tip>Only prisoners carrying a gene in the current extraction policy.</PrisonerPanelRethemed.Panel.Filter.GeneMatch.Tip>
+  <PrisonerPanelRethemed.Panel.Filter.HemogenFarm>Hemogen farm</PrisonerPanelRethemed.Panel.Filter.HemogenFarm>
+  <PrisonerPanelRethemed.Panel.Filter.HemogenFarm.Tip>Only prisoners with hemogen farming switched on.</PrisonerPanelRethemed.Panel.Filter.HemogenFarm.Tip>
+  <PrisonerPanelRethemed.Panel.Filter.SurgeryPolicy>Surgery policy</PrisonerPanelRethemed.Panel.Filter.SurgeryPolicy>
+  <PrisonerPanelRethemed.Panel.Filter.SurgeryPolicy.Tip>Only prisoners with a surgery policy assigned.</PrisonerPanelRethemed.Panel.Filter.SurgeryPolicy.Tip>
+  <PrisonerPanelRethemed.Panel.Gene>Genes</PrisonerPanelRethemed.Panel.Gene>
+  <PrisonerPanelRethemed.Panel.GeneBlocked>Gene extraction blocked (xenogerm replicating or loss shock).</PrisonerPanelRethemed.Panel.GeneBlocked>
+  <PrisonerPanelRethemed.Panel.GeneMatchCount>{0} matching genes</PrisonerPanelRethemed.Panel.GeneMatchCount>
+  <PrisonerPanelRethemed.Panel.GenePolicy>Gene extraction policy</PrisonerPanelRethemed.Panel.GenePolicy>
+  <PrisonerPanelRethemed.Panel.GeneRunning>Gene extraction running</PrisonerPanelRethemed.Panel.GeneRunning>
+  <PrisonerPanelRethemed.Panel.GeneStopped>Gene extraction stopped</PrisonerPanelRethemed.Panel.GeneStopped>
+  <PrisonerPanelRethemed.Panel.Guilty>Guilty</PrisonerPanelRethemed.Panel.Guilty>
+  <PrisonerPanelRethemed.Panel.Health>Health</PrisonerPanelRethemed.Panel.Health>
+  <PrisonerPanelRethemed.Panel.HealthTip>Total bleeding rate: {0}</PrisonerPanelRethemed.Panel.HealthTip>
+  <PrisonerPanelRethemed.Panel.Healthy>Healthy</PrisonerPanelRethemed.Panel.Healthy>
+  <PrisonerPanelRethemed.Panel.Info>Open info card</PrisonerPanelRethemed.Panel.Info>
+  <PrisonerPanelRethemed.Panel.InGameSelected>Selected in game</PrisonerPanelRethemed.Panel.InGameSelected>
+  <PrisonerPanelRethemed.Panel.Interaction>Interaction</PrisonerPanelRethemed.Panel.Interaction>
+  <PrisonerPanelRethemed.Panel.InteractionDefaults>Interaction defaults</PrisonerPanelRethemed.Panel.InteractionDefaults>
+  <PrisonerPanelRethemed.Panel.Jump>Jump to prisoner</PrisonerPanelRethemed.Panel.Jump>
+  <PrisonerPanelRethemed.Panel.ManagePolicies>Manage policies</PrisonerPanelRethemed.Panel.ManagePolicies>
+  <PrisonerPanelRethemed.Panel.MatchedGenes>Matching genes</PrisonerPanelRethemed.Panel.MatchedGenes>
+  <PrisonerPanelRethemed.Panel.MedicalCare>Medical care</PrisonerPanelRethemed.Panel.MedicalCare>
+  <PrisonerPanelRethemed.Panel.NoInteractions>No interaction modes are available for this prisoner.</PrisonerPanelRethemed.Panel.NoInteractions>
+  <PrisonerPanelRethemed.Panel.NoMap>Open this panel while looking at a map.</PrisonerPanelRethemed.Panel.NoMap>
+  <PrisonerPanelRethemed.Panel.NoMatches>No prisoners match the filters.</PrisonerPanelRethemed.Panel.NoMatches>
+  <PrisonerPanelRethemed.Panel.NoMatchingGenes>No genes match the current extraction policy.</PrisonerPanelRethemed.Panel.NoMatchingGenes>
+  <PrisonerPanelRethemed.Panel.NoPrisoners>No prisoners on this map.</PrisonerPanelRethemed.Panel.NoPrisoners>
+  <PrisonerPanelRethemed.Panel.Part.Cards>Prisoner cards</PrisonerPanelRethemed.Panel.Part.Cards>
+  <PrisonerPanelRethemed.Panel.Part.Detail>Prisoner details</PrisonerPanelRethemed.Panel.Part.Detail>
+  <PrisonerPanelRethemed.Panel.ReadyToRecruit>Ready to recruit</PrisonerPanelRethemed.Panel.ReadyToRecruit>
+  <PrisonerPanelRethemed.Panel.SearchHint>Search prisoners</PrisonerPanelRethemed.Panel.SearchHint>
+  <PrisonerPanelRethemed.Panel.SelectPrompt>Select a prisoner to see the details.</PrisonerPanelRethemed.Panel.SelectPrompt>
+  <PrisonerPanelRethemed.Panel.Sort>Sort</PrisonerPanelRethemed.Panel.Sort>
+  <PrisonerPanelRethemed.Panel.SortAsc>Sort ascending</PrisonerPanelRethemed.Panel.SortAsc>
+  <PrisonerPanelRethemed.Panel.SortDesc>Sort descending</PrisonerPanelRethemed.Panel.SortDesc>
+  <PrisonerPanelRethemed.Panel.Sort.GeneMatch>Gene match</PrisonerPanelRethemed.Panel.Sort.GeneMatch>
+  <PrisonerPanelRethemed.Panel.Sort.Name>Name</PrisonerPanelRethemed.Panel.Sort.Name>
+  <PrisonerPanelRethemed.Panel.Sort.Price>Market value</PrisonerPanelRethemed.Panel.Sort.Price>
+  <PrisonerPanelRethemed.Panel.Sort.PrisonBreak>Prison break</PrisonerPanelRethemed.Panel.Sort.PrisonBreak>
+  <PrisonerPanelRethemed.Panel.Sort.Resistance>Resistance</PrisonerPanelRethemed.Panel.Sort.Resistance>
+  <PrisonerPanelRethemed.Panel.Sort.Surgery>Surgery policy</PrisonerPanelRethemed.Panel.Sort.Surgery>
+  <PrisonerPanelRethemed.Panel.Status>Status</PrisonerPanelRethemed.Panel.Status>
+  <PrisonerPanelRethemed.Panel.StripAll>Strip all</PrisonerPanelRethemed.Panel.StripAll>
+  <PrisonerPanelRethemed.Panel.StripAll.Tip>Strip every prisoner shown right now.</PrisonerPanelRethemed.Panel.StripAll.Tip>
+  <PrisonerPanelRethemed.Panel.Stripping>Toggles stripping this prisoner.</PrisonerPanelRethemed.Panel.Stripping>
+  <PrisonerPanelRethemed.Panel.Surgery>Surgery</PrisonerPanelRethemed.Panel.Surgery>
+  <PrisonerPanelRethemed.Panel.SurgeryPolicies>Surgery policies</PrisonerPanelRethemed.Panel.SurgeryPolicies>
+  <PrisonerPanelRethemed.Panel.UnstripAll>Unstrip all</PrisonerPanelRethemed.Panel.UnstripAll>
+  <PrisonerPanelRethemed.Panel.UnstripAll.Tip>Let every prisoner shown right now wear clothes again.</PrisonerPanelRethemed.Panel.UnstripAll.Tip>
+  <PrisonerPanelRethemed.Panel.WindowTitle>Prisoner Panel</PrisonerPanelRethemed.Panel.WindowTitle>
+
+  <!-- Mod settings page (Core's SettingsCards) -->
+  <PrisonerPanelRethemed.Settings.DefaultBloodfeed>New prisoners bloodfeed by default</PrisonerPanelRethemed.Settings.DefaultBloodfeed>
+  <PrisonerPanelRethemed.Settings.DefaultBloodfeed.Tip>When a prisoner is captured, switch bloodfeeding on for them.</PrisonerPanelRethemed.Settings.DefaultBloodfeed.Tip>
+  <PrisonerPanelRethemed.Settings.DefaultHemogenFarm>New prisoners farm hemogen by default</PrisonerPanelRethemed.Settings.DefaultHemogenFarm>
+  <PrisonerPanelRethemed.Settings.DefaultHemogenFarm.Tip>When a prisoner is captured, switch hemogen farming on for them.</PrisonerPanelRethemed.Settings.DefaultHemogenFarm.Tip>
+  <PrisonerPanelRethemed.Settings.Defaults>Capture defaults</PrisonerPanelRethemed.Settings.Defaults>
+  <PrisonerPanelRethemed.Settings.Defaults.Hint>These apply when a prisoner is captured; existing prisoners are left as they are.</PrisonerPanelRethemed.Settings.Defaults.Hint>
+  <PrisonerPanelRethemed.Settings.DefaultsSummary.Off>Off</PrisonerPanelRethemed.Settings.DefaultsSummary.Off>
+  <PrisonerPanelRethemed.Settings.DefaultsSummary.On>On</PrisonerPanelRethemed.Settings.DefaultsSummary.On>
+  <PrisonerPanelRethemed.Settings.TemplatePath>Template library file</PrisonerPanelRethemed.Settings.TemplatePath>
+  <PrisonerPanelRethemed.Settings.TemplatePath.DefaultHint>Default: {0}</PrisonerPanelRethemed.Settings.TemplatePath.DefaultHint>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Hint>Path to the shared surgery template file</PrisonerPanelRethemed.Settings.TemplatePath.Hint>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Problem>The template file path is unusable. Fix it or reset it to the default.</PrisonerPanelRethemed.Settings.TemplatePath.Problem>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Reset>Reset to default</PrisonerPanelRethemed.Settings.TemplatePath.Reset>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Reset.Nothing>Already the default path.</PrisonerPanelRethemed.Settings.TemplatePath.Reset.Nothing>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Reset.Tip>Clear the custom path and use the default location.</PrisonerPanelRethemed.Settings.TemplatePath.Reset.Tip>
+  <PrisonerPanelRethemed.Settings.TemplatePath.Resolved>Using: {0}</PrisonerPanelRethemed.Settings.TemplatePath.Resolved>
+  <PrisonerPanelRethemed.Settings.Templates>Surgery template library</PrisonerPanelRethemed.Settings.Templates>
+  <PrisonerPanelRethemed.Settings.Templates.Default>Default location</PrisonerPanelRethemed.Settings.Templates.Default>
+
+  <!-- Surgery policy editor, template library and apply modes -->
+  <PrisonerPanelRethemed.Surgery.ApplyMode>Apply mode</PrisonerPanelRethemed.Surgery.ApplyMode>
+  <PrisonerPanelRethemed.SurgeryApplyMode.Append.Label>Append</PrisonerPanelRethemed.SurgeryApplyMode.Append.Label>
+  <PrisonerPanelRethemed.SurgeryApplyMode.Append.Tip>Adds this policy's operations and keeps the ones already queued.</PrisonerPanelRethemed.SurgeryApplyMode.Append.Tip>
+  <PrisonerPanelRethemed.SurgeryApplyMode.PartialUpdate.Label>Partial update</PrisonerPanelRethemed.SurgeryApplyMode.PartialUpdate.Label>
+  <PrisonerPanelRethemed.SurgeryApplyMode.PartialUpdate.Tip>Updates only the body parts this policy covers and leaves the rest alone.</PrisonerPanelRethemed.SurgeryApplyMode.PartialUpdate.Tip>
+  <PrisonerPanelRethemed.SurgeryApplyMode.ReplaceAll.Label>Replace all</PrisonerPanelRethemed.SurgeryApplyMode.ReplaceAll.Label>
+  <PrisonerPanelRethemed.SurgeryApplyMode.ReplaceAll.Tip>Replaces every queued surgery with this policy's operations.</PrisonerPanelRethemed.SurgeryApplyMode.ReplaceAll.Tip>
+  <PrisonerPanelRethemed.Surgery.ApplyNote>The apply mode decides what happens to surgeries already queued.</PrisonerPanelRethemed.Surgery.ApplyNote>
+  <PrisonerPanelRethemed.Surgery.AssignedPawns>Assigned prisoners</PrisonerPanelRethemed.Surgery.AssignedPawns>
+  <PrisonerPanelRethemed.Surgery.AssignedPawns.Tip>Prisoners using this policy: {0}</PrisonerPanelRethemed.Surgery.AssignedPawns.Tip>
+  <PrisonerPanelRethemed.Surgery.ChooseRace>Choose race</PrisonerPanelRethemed.Surgery.ChooseRace>
+  <PrisonerPanelRethemed.Surgery.ChooseRace.Tip>Pick the race this policy is built for.</PrisonerPanelRethemed.Surgery.ChooseRace.Tip>
+  <PrisonerPanelRethemed.Surgery.ClearInfo>This policy clears all queued surgeries from the prisoner.</PrisonerPanelRethemed.Surgery.ClearInfo>
+  <PrisonerPanelRethemed.Surgery.ClearPolicy>Clear surgery</PrisonerPanelRethemed.Surgery.ClearPolicy>
+  <PrisonerPanelRethemed.Surgery.DefaultTag>Default</PrisonerPanelRethemed.Surgery.DefaultTag>
+  <PrisonerPanelRethemed.Surgery.DefaultTag.Tip>Newly captured prisoners get this policy automatically.</PrisonerPanelRethemed.Surgery.DefaultTag.Tip>
+  <PrisonerPanelRethemed.Surgery.DeletePolicy>Delete policy</PrisonerPanelRethemed.Surgery.DeletePolicy>
+  <PrisonerPanelRethemed.Surgery.DeletePolicy.Tip>Delete the selected policy.</PrisonerPanelRethemed.Surgery.DeletePolicy.Tip>
+  <PrisonerPanelRethemed.Surgery.DeleteReportBase>The built-in policies cannot be deleted.</PrisonerPanelRethemed.Surgery.DeleteReportBase>
+  <PrisonerPanelRethemed.Surgery.DeleteReportDefault>The default policy cannot be deleted. Make another policy the default first.</PrisonerPanelRethemed.Surgery.DeleteReportDefault>
+  <PrisonerPanelRethemed.Surgery.DeleteReportInUse>Still assigned to: {0}. Unassign it before deleting.</PrisonerPanelRethemed.Surgery.DeleteReportInUse>
+  <PrisonerPanelRethemed.Surgery.Filter.AllMods>All mods</PrisonerPanelRethemed.Surgery.Filter.AllMods>
+  <PrisonerPanelRethemed.Surgery.Filter.AllParts>All body parts</PrisonerPanelRethemed.Surgery.Filter.AllParts>
+  <PrisonerPanelRethemed.Surgery.Filter.Mod>Filter by mod</PrisonerPanelRethemed.Surgery.Filter.Mod>
+  <PrisonerPanelRethemed.Surgery.Filter.ModTip>Show operations from one mod only.</PrisonerPanelRethemed.Surgery.Filter.ModTip>
+  <PrisonerPanelRethemed.Surgery.Filter.ModTitle>Filter by mod</PrisonerPanelRethemed.Surgery.Filter.ModTitle>
+  <PrisonerPanelRethemed.Surgery.Filter.Part>Filter by body part</PrisonerPanelRethemed.Surgery.Filter.Part>
+  <PrisonerPanelRethemed.Surgery.Filter.PartTip>Show operations for one body part only.</PrisonerPanelRethemed.Surgery.Filter.PartTip>
+  <PrisonerPanelRethemed.Surgery.Filter.PartTitle>Filter by body part</PrisonerPanelRethemed.Surgery.Filter.PartTitle>
+  <PrisonerPanelRethemed.Surgery.Filter.Vanilla>Vanilla</PrisonerPanelRethemed.Surgery.Filter.Vanilla>
+  <PrisonerPanelRethemed.Surgery.LoadTemplate>Load template</PrisonerPanelRethemed.Surgery.LoadTemplate>
+  <PrisonerPanelRethemed.Surgery.LoadTemplate.Tip>Import a saved template as a new policy.</PrisonerPanelRethemed.Surgery.LoadTemplate.Tip>
+  <PrisonerPanelRethemed.Surgery.NameHint>Policy name</PrisonerPanelRethemed.Surgery.NameHint>
+  <PrisonerPanelRethemed.Surgery.NewPolicy>New policy</PrisonerPanelRethemed.Surgery.NewPolicy>
+  <PrisonerPanelRethemed.Surgery.NewPolicy.Tip>Create an empty surgery policy.</PrisonerPanelRethemed.Surgery.NewPolicy.Tip>
+  <PrisonerPanelRethemed.Surgery.NoGame>Start or load a game first.</PrisonerPanelRethemed.Surgery.NoGame>
+  <PrisonerPanelRethemed.Surgery.NoneInfo>No surgery policy is assigned. Surgeries queued in the health tab are left as they are.</PrisonerPanelRethemed.Surgery.NoneInfo>
+  <PrisonerPanelRethemed.Surgery.NoneSelected>No operations selected.</PrisonerPanelRethemed.Surgery.NoneSelected>
+  <PrisonerPanelRethemed.Surgery.NoOptions>No operations match the search.</PrisonerPanelRethemed.Surgery.NoOptions>
+  <PrisonerPanelRethemed.Surgery.Operations>Operations</PrisonerPanelRethemed.Surgery.Operations>
+  <PrisonerPanelRethemed.Surgery.Part.Editor>Surgery policy editor</PrisonerPanelRethemed.Surgery.Part.Editor>
+  <PrisonerPanelRethemed.Surgery.Part.Operations>Operation list</PrisonerPanelRethemed.Surgery.Part.Operations>
+  <PrisonerPanelRethemed.Surgery.Part.Policies>Surgery policies</PrisonerPanelRethemed.Surgery.Part.Policies>
+  <PrisonerPanelRethemed.Surgery.Part.Selected>Selected operations</PrisonerPanelRethemed.Surgery.Part.Selected>
+  <PrisonerPanelRethemed.Surgery.Part.Templates>Surgery templates</PrisonerPanelRethemed.Surgery.Part.Templates>
+  <PrisonerPanelRethemed.Surgery.Policies>Policies</PrisonerPanelRethemed.Surgery.Policies>
+  <PrisonerPanelRethemed.Surgery.PolicyTitle>Surgery policy </PrisonerPanelRethemed.Surgery.PolicyTitle>
+  <PrisonerPanelRethemed.Surgery.RacePruned>Some operations were removed because the new race does not have those body parts.</PrisonerPanelRethemed.Surgery.RacePruned>
+  <PrisonerPanelRethemed.Surgery.Remove>Remove</PrisonerPanelRethemed.Surgery.Remove>
+  <PrisonerPanelRethemed.Surgery.Remove.Tip>Remove this operation from the policy.</PrisonerPanelRethemed.Surgery.Remove.Tip>
+  <PrisonerPanelRethemed.Surgery.SaveTemplate>Save template</PrisonerPanelRethemed.Surgery.SaveTemplate>
+  <PrisonerPanelRethemed.Surgery.SaveTemplate.Tip>Save the selected policy as a reusable template.</PrisonerPanelRethemed.Surgery.SaveTemplate.Tip>
+  <PrisonerPanelRethemed.Surgery.SearchHint>Search operations</PrisonerPanelRethemed.Surgery.SearchHint>
+  <PrisonerPanelRethemed.Surgery.Selected>Selected</PrisonerPanelRethemed.Surgery.Selected>
+  <PrisonerPanelRethemed.Surgery.SetDefault>Set as default</PrisonerPanelRethemed.Surgery.SetDefault>
+  <PrisonerPanelRethemed.Surgery.SetDefault.Tip>Newly captured prisoners get this policy automatically.</PrisonerPanelRethemed.Surgery.SetDefault.Tip>
+  <PrisonerPanelRethemed.Surgery.Templates>Templates</PrisonerPanelRethemed.Surgery.Templates>
+  <PrisonerPanelRethemed.Surgery.Templates.Delete>Delete template</PrisonerPanelRethemed.Surgery.Templates.Delete>
+  <PrisonerPanelRethemed.Surgery.Templates.DeleteConfirm>Delete the template {0}?</PrisonerPanelRethemed.Surgery.Templates.DeleteConfirm>
+  <PrisonerPanelRethemed.Surgery.Templates.Delete.Tip>Delete this template from the library.</PrisonerPanelRethemed.Surgery.Templates.Delete.Tip>
+  <PrisonerPanelRethemed.Surgery.Templates.Empty>No templates saved yet.</PrisonerPanelRethemed.Surgery.Templates.Empty>
+  <PrisonerPanelRethemed.Surgery.Templates.Load>Load</PrisonerPanelRethemed.Surgery.Templates.Load>
+  <PrisonerPanelRethemed.Surgery.Templates.LoadFailed>Failed to read the surgery template library. Check the log.</PrisonerPanelRethemed.Surgery.Templates.LoadFailed>
+  <PrisonerPanelRethemed.Surgery.Templates.NameHint>Template name</PrisonerPanelRethemed.Surgery.Templates.NameHint>
+  <PrisonerPanelRethemed.Surgery.Templates.NeedName>Enter a name for the template first.</PrisonerPanelRethemed.Surgery.Templates.NeedName>
+  <PrisonerPanelRethemed.Surgery.Templates.Overwrite>Overwrite</PrisonerPanelRethemed.Surgery.Templates.Overwrite>
+  <PrisonerPanelRethemed.Surgery.Templates.RaceMissing>The template's race is not available; it was imported with the default race.</PrisonerPanelRethemed.Surgery.Templates.RaceMissing>
+  <PrisonerPanelRethemed.Surgery.Templates.RecipesMissing>{0} operations in the template are missing and were skipped.</PrisonerPanelRethemed.Surgery.Templates.RecipesMissing>
+  <PrisonerPanelRethemed.Surgery.Templates.Save>Save</PrisonerPanelRethemed.Surgery.Templates.Save>
+  <PrisonerPanelRethemed.Surgery.Templates.Saved>Template saved.</PrisonerPanelRethemed.Surgery.Templates.Saved>
+  <PrisonerPanelRethemed.Surgery.Templates.SaveFailed>Failed to write the surgery template library. Check the log.</PrisonerPanelRethemed.Surgery.Templates.SaveFailed>
+  <PrisonerPanelRethemed.Surgery.Templates.SearchHint>Search templates</PrisonerPanelRethemed.Surgery.Templates.SearchHint>
+  <PrisonerPanelRethemed.Surgery.Templates.Tip>Open the template library.</PrisonerPanelRethemed.Surgery.Templates.Tip>
+  <PrisonerPanelRethemed.Surgery.Templates.Title>Surgery templates</PrisonerPanelRethemed.Surgery.Templates.Title>
+  <PrisonerPanelRethemed.Surgery.WindowTitle>Surgery policies</PrisonerPanelRethemed.Surgery.WindowTitle>
 
 </LanguageData>

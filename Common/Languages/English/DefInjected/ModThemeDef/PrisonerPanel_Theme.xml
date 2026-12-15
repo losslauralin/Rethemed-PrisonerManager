@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <PrisonerPanel_Theme.label>prisoner panel</PrisonerPanel_Theme.label>
+  <PrisonerPanel_Theme.description>The colours and pattern that belong to this mod's prisoner panel window.</PrisonerPanel_Theme.description>
+
+  <PrisonerPanel_Theme.colors.0.label>Prisoner accent</PrisonerPanel_Theme.colors.0.label>
+  <PrisonerPanel_Theme.colors.0.description>The identifying colour of a prisoner: the prisoner cards and the detail header.</PrisonerPanel_Theme.colors.0.description>
+
+  <PrisonerPanel_Theme.patterns.0.label>Window pattern</PrisonerPanel_Theme.patterns.0.label>
+  <PrisonerPanel_Theme.patterns.0.description>Pattern behind the prisoner panel window. Left unpicked, the window follows the theme's own pattern.</PrisonerPanel_Theme.patterns.0.description>
+
+</LanguageData>

@@ -2,7 +2,7 @@
 <Defs>
 
   <MainButtonDef>
-    <defName>PrisonersTab</defName>
+    <defName>PrisonerPanelRethemed_Prisoners</defName>
     <label>prisoners</label>
     <description>Manage prisoners on the current map: overview cards, interactions, gene extraction policy and surgery policies.</description>
     <workerClass>PrisonerPanelRethemed.UI.MainButtonWorker_Prisoners</workerClass>
