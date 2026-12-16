@@ -819,9 +819,11 @@ namespace PrisonerPanelRethemed.UI
             }
             CoreWidgets.ListRow(row, false, odd, Theme.HighlightBlue);
 
+            List<BodyPartRecord> parts = item.GetSelectedPartsWithRace(race);
+            BodyPartRecord firstPart = parts != null && parts.Count > 0 ? parts[0] : null;
             Rect iconRect = new Rect(row.x + 4f, row.center.y - 12f, 24f, 24f);
-            Texture2D icon = GameIcons.For(item.Recipe) ?? CoreWidgets.Icon("syringe");
-            CoreWidgets.IconSquare(iconRect, icon, Theme.HighlightBlue);
+            Texture icon = SurgeryIcons.RecipeIcon(item.Recipe, firstPart, out Color iconColor);
+            CoreWidgets.IconSquare(iconRect, icon, Theme.HighlightBlue, iconColor, 1f);
 
             Rect deleteRect = new Rect(row.xMax - 28f, row.center.y - 12f, 24f, 24f);
             float textX = iconRect.xMax + 6f;
@@ -830,7 +832,6 @@ namespace PrisonerPanelRethemed.UI
             {
                 CoreWidgets.Line(new Rect(textX, row.y + 4f, textWidth, 20f), item.Recipe.LabelCap,
                     Theme.TextBright);
-                List<BodyPartRecord> parts = item.GetSelectedPartsWithRace(race);
                 string sub = SurgeryOperationList.SelectedPartsLabel(parts);
                 if (string.IsNullOrEmpty(sub) && item.Recipe.targetsBodyPart)
                 {
@@ -1019,9 +1020,9 @@ namespace PrisonerPanelRethemed.UI
             float hover = CoreWidgets.ListRow(row, alreadySelected, index % 2 == 1, Theme.HighlightGreen);
 
             Rect iconRect = new Rect(row.x + 6f, row.center.y - 14f, 28f, 28f);
-            Texture2D icon = GameIcons.For(entry.Recipe) ?? CoreWidgets.Icon("syringe");
+            Texture icon = SurgeryIcons.RecipeIcon(entry.Recipe, entry.Part, out Color iconColor);
             CoreWidgets.IconSquare(iconRect, icon,
-                alreadySelected ? Theme.HighlightGreen : Theme.HighlightBlue);
+                alreadySelected ? Theme.HighlightGreen : Theme.HighlightBlue, iconColor, 1f);
 
             Rect statusRect = new Rect(row.xMax - 6f - 24f, row.center.y - 12f, 24f, 24f);
             if (alreadySelected)
