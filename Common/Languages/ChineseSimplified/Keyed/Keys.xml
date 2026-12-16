@@ -51,6 +51,7 @@
   <!-- 卡片式囚犯面板窗口 -->
   <PrisonerPanelRethemed.Panel.BillCount>{0} 项手术</PrisonerPanelRethemed.Panel.BillCount>
   <PrisonerPanelRethemed.Panel.Bleeding>正在流血</PrisonerPanelRethemed.Panel.Bleeding>
+  <PrisonerPanelRethemed.Panel.Body>身体</PrisonerPanelRethemed.Panel.Body>
   <PrisonerPanelRethemed.Panel.Breaking>越狱中</PrisonerPanelRethemed.Panel.Breaking>
   <PrisonerPanelRethemed.Panel.CardsTitle>囚犯 {0} / {1}</PrisonerPanelRethemed.Panel.CardsTitle>
   <PrisonerPanelRethemed.Panel.ChooseSurgery>选择手术方案</PrisonerPanelRethemed.Panel.ChooseSurgery>

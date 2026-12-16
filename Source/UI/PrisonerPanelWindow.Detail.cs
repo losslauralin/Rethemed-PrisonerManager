@@ -63,6 +63,8 @@ namespace PrisonerPanelRethemed.UI
             float y = view.y;
 
             y = DrawDetailHeader(x, y, width, pawn);
+            float bodyEnd = DrawBodySection(x, y + SectionGap, width, pawn);
+            if (bodyEnd > y + SectionGap) { y = bodyEnd; }
             y += SectionGap;
             y = DrawStatusSection(x, y, width, pawn);
             y += SectionGap;

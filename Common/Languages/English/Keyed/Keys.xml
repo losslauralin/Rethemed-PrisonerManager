@@ -51,6 +51,7 @@
   <!-- Card-based prisoner panel window -->
   <PrisonerPanelRethemed.Panel.BillCount>{0} bills</PrisonerPanelRethemed.Panel.BillCount>
   <PrisonerPanelRethemed.Panel.Bleeding>Bleeding</PrisonerPanelRethemed.Panel.Bleeding>
+  <PrisonerPanelRethemed.Panel.Body>Body</PrisonerPanelRethemed.Panel.Body>
   <PrisonerPanelRethemed.Panel.Breaking>Breaking out</PrisonerPanelRethemed.Panel.Breaking>
   <PrisonerPanelRethemed.Panel.CardsTitle>Prisoners {0} / {1}</PrisonerPanelRethemed.Panel.CardsTitle>
   <PrisonerPanelRethemed.Panel.ChooseSurgery>Choose surgery policy</PrisonerPanelRethemed.Panel.ChooseSurgery>

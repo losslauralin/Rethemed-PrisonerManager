@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!--
+        类似 UI Rethemed - Inspector Tabs 的 Nice Health Tab 兼容：不硬依赖、不改健康页，
+        通过 LoadFolders 的 IfModActive="Andromeda.NiceHealthTab" 条件加载本文件，
+        用我们自己的 RemoteWidgetDef 声明要反射复用的 NHT DollWidget（身体纸娃娃）。
+        只有装了 Nice Health Tab 时这些字段才会绑定并绘制；没装时不显示「身体」卡片。
+    -->
+    <PrisonerPanelRethemed.Compat.RemoteWidgetDef>
+        <defName>PrisonerPanelRethemed_NiceHealthTabDoll</defName>
+        <mod>Andromeda.NiceHealthTab</mod>
+        <view>NiceHealthTab.DollWidget</view>
+        <draw>Draw</draw>
+        <fields>
+            <li>
+                <field>Geometry</field>
+                <value>Rect</value>
+            </li>
+            <li>
+                <field>Pawn</field>
+                <value>Pawn</value>
+            </li>
+            <li>
+                <field>ThingForMedBills</field>
+                <value>Thing</value>
+            </li>
+            <li>
+                <field>ShowBloodLoss</field>
+                <method>RimWorld.HealthCardUtility.ShowBloodLoss</method>
+            </li>
+        </fields>
+    </PrisonerPanelRethemed.Compat.RemoteWidgetDef>
+</Defs>
