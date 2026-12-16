@@ -25,5 +25,12 @@ namespace PrisonerPanelRethemed.Compat
         public string draw;
         public string tips;
         public List<RemoteWidgetField> fields = new List<RemoteWidgetField>();
+
+        // 可选的手术预览绑定：要填的控件字段（如 DollWidget.Operations）、
+        // 手术列表控件类（提供 Pawn / ThingForMedBills / Selected）和手术选项类
+        // （提供 Recipe / Part）。缺任一项就跳过预览绑定，不影响基础纸娃娃。
+        public string operationsField;
+        public string operationsWidget;
+        public string surgeryOption;
     }
 }

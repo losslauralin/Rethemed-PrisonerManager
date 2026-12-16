@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PrisonerPanelRethemed.Compat;
 using PrisonerPanelRethemed.Surgery;
 using RimWorld;
 using UIRethemed.Core;
@@ -33,6 +34,9 @@ namespace PrisonerPanelRethemed.UI
         private const float ToolGap = 4f;
         private const float FilterBarHeight = 24f;
         private const float NoteHeight = 18f;
+        private const float PreviewMinBodyWidth = 760f;
+        private const float PreviewMinWidth = 210f;
+        private const float PreviewMaxWidth = 260f;
 
         private SurgeryPolicy selectedPolicy;
         private Vector2 policyScroll;
@@ -50,6 +54,15 @@ namespace PrisonerPanelRethemed.UI
         private List<SurgeryOptionEntry> entries = new List<SurgeryOptionEntry>();
         private readonly List<SurgeryOptionEntry> shownEntries = new List<SurgeryOptionEntry>();
         private string shownFilterKey;
+
+        // 预览用纸娃娃：每个种族一个生成的预览 pawn（不 spawn、不入地图），生成失败则记住失败。
+        private readonly Dictionary<ThingDef, Pawn> previewPawns = new Dictionary<ThingDef, Pawn>();
+        private readonly HashSet<ThingDef> previewPawnFailed = new HashSet<ThingDef>();
+        private RecipeDef hoveredRecipe;
+        private BodyPartRecord hoveredPart;
+        private bool previewHoveredThisFrame;
+        private RecipeDef previewRecipe;
+        private BodyPartRecord previewPart;
 
         private readonly string[] applyModeLabels = new string[3];
 
@@ -224,6 +237,7 @@ namespace PrisonerPanelRethemed.UI
             renameForPolicyId = int.MinValue;
             renameBuffer = string.Empty;
             selectedScroll = Vector2.zero;
+            ResetPreviewHighlight();
         }
 
         private static bool ContainsPolicy(List<SurgeryPolicy> policies, SurgeryPolicy policy)
@@ -252,6 +266,7 @@ namespace PrisonerPanelRethemed.UI
             renameForPolicyId = int.MinValue;
             renameBuffer = string.Empty;
             selectedScroll = Vector2.zero;
+            ResetPreviewHighlight();
         }
 
         private void EnsureEntries(ThingDef race)
@@ -264,6 +279,7 @@ namespace PrisonerPanelRethemed.UI
             entries = SurgeryRecipeIndex.Build(race);
             shownFilterKey = null;
             operationsScroll = Vector2.zero;
+            ResetPreviewHighlight();
             if (partFilter != null)
             {
                 bool found = false;
@@ -310,6 +326,107 @@ namespace PrisonerPanelRethemed.UI
             applyModeLabels[0] = SurgeryApplyMode.ReplaceAll.Label();
             applyModeLabels[1] = SurgeryApplyMode.Append.Label();
             applyModeLabels[2] = SurgeryApplyMode.PartialUpdate.Label();
+        }
+
+        private void ResetPreviewHighlight()
+        {
+            hoveredRecipe = null;
+            hoveredPart = null;
+            previewHoveredThisFrame = false;
+            previewRecipe = null;
+            previewPart = null;
+        }
+
+        // ------------------------------------------------------- preview pawn
+
+        private static PawnKindDef FindPreviewKind(ThingDef race)
+        {
+            if (race == null)
+            {
+                return null;
+            }
+            PawnKindDef fallback = null;
+            List<PawnKindDef> kinds = DefDatabase<PawnKindDef>.AllDefsListForReading;
+            for (int i = 0; i < kinds.Count; i++)
+            {
+                PawnKindDef kind = kinds[i];
+                if (kind == null || kind.race != race || kind.RaceProps == null
+                    || !kind.RaceProps.Humanlike)
+                {
+                    continue;
+                }
+                if (kind is CreepJoinerFormKindDef || kind.mutant != null)
+                {
+                    if (fallback == null)
+                    {
+                        fallback = kind;
+                    }
+                    continue;
+                }
+                return kind;
+            }
+            return fallback;
+        }
+
+        /// <summary>
+        /// 取（或惰性生成）一个用于预览的该种族 humanlike pawn。
+        /// 不 spawn、不入地图、不打架；生成失败记入失败集合，本会话不再重试。
+        /// </summary>
+        private Pawn ResolvePreviewPawn(ThingDef race)
+        {
+            if (race == null || !NiceHealthTabCompat.CanShowRace(race))
+            {
+                return null;
+            }
+            Pawn cached;
+            if (previewPawns.TryGetValue(race, out cached))
+            {
+                return cached;
+            }
+            if (previewPawnFailed.Contains(race))
+            {
+                return null;
+            }
+            Pawn generated = null;
+            try
+            {
+                PawnKindDef kind = FindPreviewKind(race);
+                if (kind != null)
+                {
+                    PawnGenerationRequest request = new PawnGenerationRequest(
+                        kind,
+                        faction: null,
+                        context: PawnGenerationContext.NonPlayer,
+                        forceGenerateNewPawn: true,
+                        canGeneratePawnRelations: false,
+                        forceNoIdeo: true,
+                        dontGiveWeapon: true,
+                        forceNoGear: true);
+                    Rand.PushState(race.defName != null ? race.defName.GetHashCode() : 0);
+                    try
+                    {
+                        generated = PawnGenerator.GeneratePawn(request);
+                    }
+                    finally
+                    {
+                        Rand.PopState();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce("[PrisonerPanelRethemed] Couldn't generate a surgery preview pawn for "
+                    + (race.defName ?? "?") + ": " + ex.Message, 0x50507650);
+                generated = null;
+            }
+            if (generated == null || generated.def != race || generated.RaceProps == null
+                || !generated.RaceProps.Humanlike || generated.RaceProps.body == null)
+            {
+                previewPawnFailed.Add(race);
+                return null;
+            }
+            previewPawns[race] = generated;
+            return generated;
         }
 
         private static float SegmentsWidth(string[] labels)
@@ -478,6 +595,7 @@ namespace PrisonerPanelRethemed.UI
 
         private void DrawEditorPanel(Rect rect, SurgeryPolicyStorage storage)
         {
+            previewHoveredThisFrame = false;
             if (selectedPolicy == null)
             {
                 selectedPolicy = storage.NonePolicy;
@@ -527,8 +645,14 @@ namespace PrisonerPanelRethemed.UI
             bool stacked = body.width < 540f;
             if (!stacked)
             {
-                float leftWidth = Mathf.Floor((body.width - PanelGap) * 0.42f);
-                float rightWidth = body.width - PanelGap - leftWidth;
+                Pawn previewPawn = body.width >= PreviewMinBodyWidth ? ResolvePreviewPawn(race) : null;
+                float previewWidth = previewPawn != null
+                    ? Mathf.Clamp(Mathf.Floor(body.width * 0.22f), PreviewMinWidth, PreviewMaxWidth)
+                    : 0f;
+                bool showPreview = previewPawn != null && previewWidth > 0f;
+                float usable = body.width - PanelGap - (showPreview ? previewWidth + PanelGap : 0f);
+                float leftWidth = Mathf.Floor(usable * 0.42f);
+                float rightWidth = usable - leftWidth;
                 if (leftWidth < 200f || rightWidth < 260f)
                 {
                     stacked = true;
@@ -541,6 +665,12 @@ namespace PrisonerPanelRethemed.UI
                         selectedRect);
                     DrawGuarded(OperationsPart,
                         () => DrawOperationsPanel(operationsRect, policy, filter, race), operationsRect);
+                    if (showPreview)
+                    {
+                        Rect previewRect = new Rect(operationsRect.xMax + PanelGap, body.y,
+                            previewWidth, body.height);
+                        DrawPreviewPanel(previewRect, previewPawn);
+                    }
                     return;
                 }
             }
@@ -557,6 +687,20 @@ namespace PrisonerPanelRethemed.UI
             DrawGuarded(SelectedPart, () => DrawSelectedPanel(topRect, policy, filter, race), topRect);
             DrawGuarded(OperationsPart, () => DrawOperationsPanel(bottomRect, policy, filter, race),
                 bottomRect);
+        }
+
+        private void DrawPreviewPanel(Rect rect, Pawn pawn)
+        {
+            Rect inner = CoreWidgets.Panel(rect, "PrisonerPanelRethemed.Surgery.Body".Translate(),
+                CoreWidgets.Icon("user"));
+            if (inner.width <= 8f || inner.height <= 8f)
+            {
+                return;
+            }
+            inner = inner.ContractedBy(2f);
+            RecipeDef activeRecipe = previewHoveredThisFrame ? hoveredRecipe : previewRecipe;
+            BodyPartRecord activePart = previewHoveredThisFrame ? hoveredPart : previewPart;
+            NiceHealthTabCompat.DrawOperationPreview(inner, pawn, pawn, activeRecipe, activePart);
         }
 
         private void DrawBaseInfo(Rect rect, SurgeryPolicyStorage storage)
@@ -810,7 +954,7 @@ namespace PrisonerPanelRethemed.UI
             }
         }
 
-        private static void DrawSelectedRow(Rect row, RecipeFilterItem item, ThingDef race, bool odd,
+        private void DrawSelectedRow(Rect row, RecipeFilterItem item, ThingDef race, bool odd,
             ref RecipeFilterItem toRemove)
         {
             if (item == null || item.Recipe == null)
@@ -821,6 +965,12 @@ namespace PrisonerPanelRethemed.UI
 
             List<BodyPartRecord> parts = item.GetSelectedPartsWithRace(race);
             BodyPartRecord firstPart = parts != null && parts.Count > 0 ? parts[0] : null;
+            if (Mouse.IsOver(row))
+            {
+                hoveredRecipe = item.Recipe;
+                hoveredPart = firstPart;
+                previewHoveredThisFrame = true;
+            }
             Rect iconRect = new Rect(row.x + 4f, row.center.y - 12f, 24f, 24f);
             Texture icon = SurgeryIcons.RecipeIcon(item.Recipe, firstPart, out Color iconColor);
             CoreWidgets.IconSquare(iconRect, icon, Theme.HighlightBlue, iconColor, 1f);
@@ -1018,6 +1168,12 @@ namespace PrisonerPanelRethemed.UI
             }
             bool alreadySelected = SurgeryOperationList.IsAlreadySelected(filter, entry, race);
             float hover = CoreWidgets.ListRow(row, alreadySelected, index % 2 == 1, Theme.HighlightGreen);
+            if (Mouse.IsOver(row))
+            {
+                hoveredRecipe = entry.Recipe;
+                hoveredPart = entry.Part;
+                previewHoveredThisFrame = true;
+            }
 
             Rect iconRect = new Rect(row.x + 6f, row.center.y - 14f, 28f, 28f);
             Texture icon = SurgeryIcons.RecipeIcon(entry.Recipe, entry.Part, out Color iconColor);
@@ -1078,6 +1234,8 @@ namespace PrisonerPanelRethemed.UI
                 }
                 filter.AddItem(item);
                 policy.MarkDirty();
+                previewRecipe = entry.Recipe;
+                previewPart = entry.Part;
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
         }

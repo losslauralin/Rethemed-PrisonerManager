@@ -9,18 +9,20 @@ using Verse;
 namespace PrisonerPanelRethemed.Compat
 {
     /// <summary>
-    /// 复用 Nice Health Tab 的身体纸娃娃（NiceHealthTab.DollWidget）。
+    /// 复用 Nice Health Tab 的身体纸娃娃（NiceHealthTab.DollWidget）和它的手术高亮。
     ///
     /// 不引用 NHT 程序集、不改健康页、不硬依赖：只有 LoadFolders 条件加载的
     /// PrisonerPanelRethemed_NiceHealthTabDoll 这个 RemoteWidgetDef 存在且 NHT 激活时才用反射绑定；
-    /// 否则 Available 为 false，囚犯详情里不显示「身体」卡片，布局与没有这个功能时一致。
+    /// 否则 Available 为 false，手术方案编辑器里不显示「身体」预览栏，布局与没有这个功能时一致。
     /// 绑定与绘制过程中出任何问题都只警告一次并禁用本会话，不向上抛异常。
+    /// 手术高亮的绑定是可选的：缺 Operations / SurgeryOption 时只跳过高亮，纸娃娃本身仍可绘制。
     /// </summary>
     public static class NiceHealthTabCompat
     {
         public const string DefName = "PrisonerPanelRethemed_NiceHealthTabDoll";
 
         private const int WarningSalt = 0x4E485444; // "NHTD"
+        private const int OperationWarningSalt = 0x4E48544F; // "NHTO"
         private const float MinDrawSize = 32f;
 
         private const BindingFlags FieldFlags = BindingFlags.DeclaredOnly | BindingFlags.Instance
@@ -41,6 +43,18 @@ namespace PrisonerPanelRethemed.Compat
         private static MethodInfo drawMethod;
         private static readonly List<BoundField> boundFields = new List<BoundField>();
 
+        // 可选的手术预览绑定：doll.Operations 指向一个缓存的 OperationsTabWidget 实例，
+        // 里面的 Selected 指向缓存的 SurgeryOption 实例（Recipe + Part）。
+        private static bool operationsBound;
+        private static FieldInfo operationsField;
+        private static object operationsWidget;
+        private static FieldInfo operationsPawnField;
+        private static FieldInfo operationsThingField;
+        private static FieldInfo operationsSelectedField;
+        private static object surgeryOption;
+        private static FieldInfo surgeryOptionRecipeField;
+        private static FieldInfo surgeryOptionPartField;
+
         public static bool Available
         {
             get
@@ -54,13 +68,11 @@ namespace PrisonerPanelRethemed.Compat
             }
         }
 
-        public static bool ShouldShowFor(Pawn pawn)
+        /// <summary>按种族判断能否绘制纸娃娃预览（不依赖具体 pawn）。</summary>
+        public static bool CanShowRace(ThingDef race)
         {
-            if (!Available || pawn == null || pawn.RaceProps == null)
-            {
-                return false;
-            }
-            return pawn.RaceProps.Humanlike && !pawn.NonHumanlikeOrWildMan();
+            return Available && race != null && race.race != null && race.race.Humanlike
+                && race.race.body != null;
         }
 
         public static float Draw(Rect rect, Pawn pawn, Thing thingForMedBills)
@@ -75,16 +87,49 @@ namespace PrisonerPanelRethemed.Compat
             }
             try
             {
-                for (int i = 0; i < boundFields.Count; i++)
+                ApplyFields(rect, pawn, thingForMedBills);
+                if (operationsBound)
                 {
-                    BoundField bound = boundFields[i];
-                    object value = bound.method != null
-                        ? InvokeFieldMethod(bound, rect, pawn, thingForMedBills)
-                        : ResolveValue(bound.value, rect, pawn, thingForMedBills);
-                    if (!bound.field.IsStatic)
-                    {
-                        bound.field.SetValue(instance, value);
-                    }
+                    operationsField.SetValue(instance, null);
+                }
+                drawMethod.Invoke(instance, null);
+                return rect.height;
+            }
+            catch (Exception ex)
+            {
+                Disable(Unwrap(ex));
+                return 0f;
+            }
+        }
+
+        /// <summary>
+        /// 手术方案编辑器的预览：画纸娃娃并按 recipe / part 高亮对应部位与植入物。
+        /// recipe 为空时画干净的纸娃娃（无高亮）。不可用、太小或 pawn 为空返回 0。
+        /// </summary>
+        public static float DrawOperationPreview(Rect rect, Pawn pawn, Thing thingForMedBills,
+            RecipeDef recipe, BodyPartRecord part)
+        {
+            if (!Available || pawn == null || instance == null || drawMethod == null)
+            {
+                return 0f;
+            }
+            if (rect.width < MinDrawSize || rect.height < MinDrawSize)
+            {
+                return 0f;
+            }
+            try
+            {
+                ApplyFields(rect, pawn, thingForMedBills);
+                if (operationsBound)
+                {
+                    surgeryOptionRecipeField.SetValue(surgeryOption, recipe);
+                    surgeryOptionPartField.SetValue(surgeryOption, part);
+                    operationsPawnField.SetValue(operationsWidget, pawn);
+                    operationsThingField.SetValue(operationsWidget,
+                        thingForMedBills != null ? (object)thingForMedBills : pawn);
+                    operationsSelectedField.SetValue(operationsWidget,
+                        recipe != null ? surgeryOption : null);
+                    operationsField.SetValue(instance, operationsWidget);
                 }
                 drawMethod.Invoke(instance, null);
                 return rect.height;
@@ -184,11 +229,80 @@ namespace PrisonerPanelRethemed.Compat
                 instance = created;
                 drawMethod = draw;
                 available = true;
+                BindOperations(def, type);
                 Log.Message("[PrisonerPanelRethemed] Nice Health Tab doll compat loaded.");
             }
             catch (Exception ex)
             {
                 Disable(Unwrap(ex));
+            }
+        }
+
+        /// <summary>
+        /// 可选绑定：DollWidget.Operations + OperationsTabWidget + SurgeryOption。
+        /// 缺字段/类型/构造失败只跳过（高亮退化），不抛异常、不禁用基础纸娃娃。
+        /// </summary>
+        private static void BindOperations(RemoteWidgetDef def, Type dollType)
+        {
+            try
+            {
+                if (def == null || def.operationsField.NullOrEmpty())
+                {
+                    return;
+                }
+                FieldInfo opsField = FindField(dollType, def.operationsField.Trim());
+                if (opsField == null)
+                {
+                    return;
+                }
+                Type opsType = def.operationsWidget.NullOrEmpty()
+                    ? null
+                    : AccessTools.TypeByName(def.operationsWidget.Trim());
+                Type optionType = def.surgeryOption.NullOrEmpty()
+                    ? null
+                    : AccessTools.TypeByName(def.surgeryOption.Trim());
+                if (opsType == null || optionType == null)
+                {
+                    Log.WarningOnce("[PrisonerPanelRethemed] Nice Health Tab surgery preview disabled: missing "
+                        + (opsType == null ? def.operationsWidget : def.surgeryOption),
+                        OperationWarningSalt);
+                    return;
+                }
+                FieldInfo pawnField = FindField(opsType, "Pawn");
+                FieldInfo thingField = FindField(opsType, "ThingForMedBills");
+                FieldInfo selectedField = FindField(opsType, "Selected");
+                FieldInfo recipeField = FindField(optionType, "Recipe");
+                FieldInfo partField = FindField(optionType, "Part");
+                if (pawnField == null || thingField == null || selectedField == null
+                    || recipeField == null || partField == null)
+                {
+                    Log.WarningOnce("[PrisonerPanelRethemed] Nice Health Tab surgery preview disabled: "
+                        + "operations fields not found", OperationWarningSalt);
+                    return;
+                }
+                object ops = Activator.CreateInstance(opsType, nonPublic: true);
+                object option = Activator.CreateInstance(optionType, nonPublic: true);
+                if (ops == null || option == null)
+                {
+                    Log.WarningOnce("[PrisonerPanelRethemed] Nice Health Tab surgery preview disabled: "
+                        + "couldn't create preview objects", OperationWarningSalt);
+                    return;
+                }
+                operationsField = opsField;
+                operationsWidget = ops;
+                operationsPawnField = pawnField;
+                operationsThingField = thingField;
+                operationsSelectedField = selectedField;
+                surgeryOption = option;
+                surgeryOptionRecipeField = recipeField;
+                surgeryOptionPartField = partField;
+                operationsBound = true;
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce("[PrisonerPanelRethemed] Nice Health Tab surgery preview disabled: "
+                    + Unwrap(ex).Message, OperationWarningSalt);
+                ClearOperations();
             }
         }
 
@@ -238,6 +352,21 @@ namespace PrisonerPanelRethemed.Compat
         }
 
         // --------------------------------------------------------------- values
+
+        private static void ApplyFields(Rect rect, Pawn pawn, Thing thingForMedBills)
+        {
+            for (int i = 0; i < boundFields.Count; i++)
+            {
+                BoundField bound = boundFields[i];
+                object value = bound.method != null
+                    ? InvokeFieldMethod(bound, rect, pawn, thingForMedBills)
+                    : ResolveValue(bound.value, rect, pawn, thingForMedBills);
+                if (!bound.field.IsStatic)
+                {
+                    bound.field.SetValue(instance, value);
+                }
+            }
+        }
 
         private static object InvokeFieldMethod(BoundField bound, Rect rect, Pawn pawn,
             Thing thingForMedBills)
@@ -313,6 +442,19 @@ namespace PrisonerPanelRethemed.Compat
             return ex;
         }
 
+        private static void ClearOperations()
+        {
+            operationsBound = false;
+            operationsField = null;
+            operationsWidget = null;
+            operationsPawnField = null;
+            operationsThingField = null;
+            operationsSelectedField = null;
+            surgeryOption = null;
+            surgeryOptionRecipeField = null;
+            surgeryOptionPartField = null;
+        }
+
         private static void Disable(Exception ex)
         {
             available = false;
@@ -320,6 +462,7 @@ namespace PrisonerPanelRethemed.Compat
             instance = null;
             drawMethod = null;
             boundFields.Clear();
+            ClearOperations();
             Log.WarningOnce("[PrisonerPanelRethemed] Nice Health Tab compat disabled: "
                 + (ex != null ? ex.Message : "unknown error"), WarningSalt);
         }
