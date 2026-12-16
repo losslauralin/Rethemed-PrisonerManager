@@ -51,7 +51,6 @@
   <!-- 卡片式囚犯面板窗口 -->
   <PrisonerPanelRethemed.Panel.BillCount>{0} 项手术</PrisonerPanelRethemed.Panel.BillCount>
   <PrisonerPanelRethemed.Panel.Bleeding>正在流血</PrisonerPanelRethemed.Panel.Bleeding>
-  <PrisonerPanelRethemed.Panel.Body>身体</PrisonerPanelRethemed.Panel.Body>
   <PrisonerPanelRethemed.Panel.Breaking>越狱中</PrisonerPanelRethemed.Panel.Breaking>
   <PrisonerPanelRethemed.Panel.CardsTitle>囚犯 {0} / {1}</PrisonerPanelRethemed.Panel.CardsTitle>
   <PrisonerPanelRethemed.Panel.ChooseSurgery>选择手术方案</PrisonerPanelRethemed.Panel.ChooseSurgery>
@@ -146,6 +145,7 @@
   <PrisonerPanelRethemed.Surgery.ApplyNote>应用方式决定如何处理囚犯已有的手术清单。</PrisonerPanelRethemed.Surgery.ApplyNote>
   <PrisonerPanelRethemed.Surgery.AssignedPawns>已分配的囚犯</PrisonerPanelRethemed.Surgery.AssignedPawns>
   <PrisonerPanelRethemed.Surgery.AssignedPawns.Tip>使用该方案的囚犯：{0} 人</PrisonerPanelRethemed.Surgery.AssignedPawns.Tip>
+  <PrisonerPanelRethemed.Surgery.Body>身体</PrisonerPanelRethemed.Surgery.Body>
   <PrisonerPanelRethemed.Surgery.ChooseRace>选择种族</PrisonerPanelRethemed.Surgery.ChooseRace>
   <PrisonerPanelRethemed.Surgery.ChooseRace.Tip>选择本方案适用的种族。</PrisonerPanelRethemed.Surgery.ChooseRace.Tip>
   <PrisonerPanelRethemed.Surgery.ClearInfo>这个方案会清空囚犯已有的全部手术清单。</PrisonerPanelRethemed.Surgery.ClearInfo>

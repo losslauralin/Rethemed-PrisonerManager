@@ -51,7 +51,6 @@
   <!-- Card-based prisoner panel window -->
   <PrisonerPanelRethemed.Panel.BillCount>{0} bills</PrisonerPanelRethemed.Panel.BillCount>
   <PrisonerPanelRethemed.Panel.Bleeding>Bleeding</PrisonerPanelRethemed.Panel.Bleeding>
-  <PrisonerPanelRethemed.Panel.Body>Body</PrisonerPanelRethemed.Panel.Body>
   <PrisonerPanelRethemed.Panel.Breaking>Breaking out</PrisonerPanelRethemed.Panel.Breaking>
   <PrisonerPanelRethemed.Panel.CardsTitle>Prisoners {0} / {1}</PrisonerPanelRethemed.Panel.CardsTitle>
   <PrisonerPanelRethemed.Panel.ChooseSurgery>Choose surgery policy</PrisonerPanelRethemed.Panel.ChooseSurgery>
@@ -146,6 +145,7 @@
   <PrisonerPanelRethemed.Surgery.ApplyNote>The apply mode decides what happens to surgeries already queued.</PrisonerPanelRethemed.Surgery.ApplyNote>
   <PrisonerPanelRethemed.Surgery.AssignedPawns>Assigned prisoners</PrisonerPanelRethemed.Surgery.AssignedPawns>
   <PrisonerPanelRethemed.Surgery.AssignedPawns.Tip>Prisoners using this policy: {0}</PrisonerPanelRethemed.Surgery.AssignedPawns.Tip>
+  <PrisonerPanelRethemed.Surgery.Body>Body</PrisonerPanelRethemed.Surgery.Body>
   <PrisonerPanelRethemed.Surgery.ChooseRace>Choose race</PrisonerPanelRethemed.Surgery.ChooseRace>
   <PrisonerPanelRethemed.Surgery.ChooseRace.Tip>Pick the race this policy is built for.</PrisonerPanelRethemed.Surgery.ChooseRace.Tip>
   <PrisonerPanelRethemed.Surgery.ClearInfo>This policy clears all queued surgeries from the prisoner.</PrisonerPanelRethemed.Surgery.ClearInfo>
