@@ -4,6 +4,5 @@
     <li>/</li>
     <li>Common</li>
     <li>1.7</li>
-    <li IfModActive="Andromeda.NiceHealthTab">Compatibility/NiceHealthTab</li>
   </v1.7>
 </loadFolders>
