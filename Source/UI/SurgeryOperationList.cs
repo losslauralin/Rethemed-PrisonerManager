@@ -62,7 +62,7 @@ namespace PrisonerPanelRethemed.UI
         public const string BodyPartSymbol = "@";
         public const string ModSymbol = "#";
 
-        public static bool IsAlreadySelected(RecipeFilter filter, SurgeryOptionEntry entry, ThingDef race)
+        public static bool IsAlreadySelected(RecipeFilter filter, SurgeryCandidate entry, ThingDef race)
         {
             if (filter == null || entry == null || entry.Recipe == null || filter.AllowedItems == null)
             {
@@ -126,7 +126,7 @@ namespace PrisonerPanelRethemed.UI
             return true;
         }
 
-        public static bool MatchesSearch(SurgeryOptionEntry entry, string searchText)
+        public static bool MatchesSearch(SurgeryCandidate entry, string searchText)
         {
             if (entry == null)
             {
@@ -161,7 +161,7 @@ namespace PrisonerPanelRethemed.UI
                 && entry.SearchText.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
-        public static bool MatchesFilters(SurgeryOptionEntry entry, string searchText, string modFilter, BodyPartDef partFilter)
+        public static bool MatchesFilters(SurgeryCandidate entry, string searchText, string modFilter, BodyPartDef partFilter)
         {
             if (entry == null)
             {
@@ -178,7 +178,7 @@ namespace PrisonerPanelRethemed.UI
             return MatchesSearch(entry, searchText);
         }
 
-        public static List<string> CollectModNames(List<SurgeryOptionEntry> entries)
+        public static List<string> CollectModNames(List<SurgeryCandidate> entries)
         {
             List<string> result = new List<string>();
             HashSet<string> seen = new HashSet<string>();
@@ -188,7 +188,7 @@ namespace PrisonerPanelRethemed.UI
             }
             for (int i = 0; i < entries.Count; i++)
             {
-                SurgeryOptionEntry entry = entries[i];
+                SurgeryCandidate entry = entries[i];
                 if (entry == null)
                 {
                     continue;

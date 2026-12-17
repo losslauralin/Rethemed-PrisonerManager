@@ -50,8 +50,8 @@ namespace PrisonerPanelRethemed.UI
         private BodyPartDef partFilter;
 
         private ThingDef builtRace;
-        private List<SurgeryOptionEntry> entries = new List<SurgeryOptionEntry>();
-        private readonly List<SurgeryOptionEntry> shownEntries = new List<SurgeryOptionEntry>();
+        private List<SurgeryCandidate> entries = new List<SurgeryCandidate>();
+        private readonly List<SurgeryCandidate> shownEntries = new List<SurgeryCandidate>();
         private string shownFilterKey;
 
         private readonly string[] applyModeLabels = new string[3];
@@ -299,7 +299,7 @@ namespace PrisonerPanelRethemed.UI
             shownEntries.Clear();
             for (int i = 0; i < entries.Count; i++)
             {
-                SurgeryOptionEntry entry = entries[i];
+                SurgeryCandidate entry = entries[i];
                 if (SurgeryOperationList.MatchesFilters(entry, searchText, modFilter, partFilter))
                 {
                     shownEntries.Add(entry);
@@ -1078,7 +1078,7 @@ namespace PrisonerPanelRethemed.UI
             });
         }
 
-        private void DrawOperationCard(Rect rect, SurgeryOptionEntry entry, RecipeFilter filter, ThingDef race,
+        private void DrawOperationCard(Rect rect, SurgeryCandidate entry, RecipeFilter filter, ThingDef race,
             SurgeryPolicy policy)
         {
             if (entry == null || entry.Recipe == null)

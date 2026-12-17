@@ -27,9 +27,9 @@
     <!-- UI Rethemed - Era Looks 只 loadAfter，不做依赖：玩家可能没装 -->
     <li>kylemhb.uirethemederalooks</li>
   </loadAfter>
-  <description>囚犯面板重制版：主按钮打开卡片式囚犯总览（每个囚犯一张卡，含抵抗、越狱、市场价值、互动、基因匹配、手术方案等实用信息与操作）；图形化基因提取方案卡片界面；类似 Nice Health Tab 手术页布局的手术方案编辑器（搜索、按部位/Mod 筛选、已选列表）；按种族/性别的囚犯互动默认设置与捕获默认设置。
+  <description>囚犯面板重制版：主按钮打开卡片式囚犯总览（每个囚犯一张卡，含抵抗、越狱、市场价值、互动、基因匹配、手术方案等实用信息与操作）；图形化基因提取方案卡片界面；带搜索、按部位/Mod 筛选、已选列表和手术网格卡片的手术方案编辑器；按种族/性别的囚犯互动默认设置与捕获默认设置。
 
-A rethemed prisoner panel: the main button opens a card-style prisoner overview (one card per prisoner with resistance, escape risk, market value, interactions, gene compatibility, surgery policies and the actions that go with them); a graphical gene extraction policy card screen; a surgery policy editor laid out like Nice Health Tab's surgery page (search, filter by body part/mod, selected list); and per-race/gender defaults for prisoner interactions and capture.
+A rethemed prisoner panel: the main button opens a card-style prisoner overview (one card per prisoner with resistance, escape risk, market value, interactions, gene compatibility, surgery policies and the actions that go with them); a graphical gene extraction policy card screen; a surgery policy editor with search, body part/mod filters, a selected list and a surgery card grid; and per-race/gender defaults for prisoner interactions and capture.
 
 The window is drawn with UI Rethemed - Core, so it follows the player's palette and pattern, including the era looks.</description>
 </ModMetaData>

@@ -71,13 +71,8 @@ in {
       mkdir -p "$dest/Common"
       rsync -a "$DEVENV_ROOT/Common/" "$dest/Common/"
     fi
-    # 条件 compat（如 Compatibility/NiceHealthTab）也必须随部署同步，否则 LoadFolders 找不到目录。
-    if [ -d "$DEVENV_ROOT/Compatibility" ]; then
-      mkdir -p "$dest/Compatibility"
-      rsync -a "$DEVENV_ROOT/Compatibility/" "$dest/Compatibility/"
-    else
-      rm -rf "$dest/Compatibility"
-    fi
+    # 清理早期版本可能残留在部署目录里的 Compatibility 目录。
+    rm -rf "$dest/Compatibility"
     echo "deployed -> $dest"
   '';
 }

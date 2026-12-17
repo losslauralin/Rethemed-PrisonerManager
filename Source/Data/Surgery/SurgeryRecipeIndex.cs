@@ -5,7 +5,7 @@ using Verse;
 namespace PrisonerPanelRethemed.Surgery
 {
     /// <summary>手术配方选择列表里的一行（配方 + 可选的具体部位）。</summary>
-    public sealed class SurgeryOptionEntry
+    public sealed class SurgeryCandidate
     {
         public RecipeDef Recipe;
         public BodyPartRecord Part;
@@ -18,9 +18,9 @@ namespace PrisonerPanelRethemed.Surgery
     /// <summary>按种族构建可选手术配方列表（规则移植原版 RecipeFilterUI）。</summary>
     public static class SurgeryRecipeIndex
     {
-        public static List<SurgeryOptionEntry> Build(ThingDef race)
+        public static List<SurgeryCandidate> Build(ThingDef race)
         {
-            List<SurgeryOptionEntry> result = new List<SurgeryOptionEntry>();
+            List<SurgeryCandidate> result = new List<SurgeryCandidate>();
             List<BodyPartRecord> allParts = BodyPartUtils.GetAllBodyPartsForRace(race).ToList();
             foreach (RecipeDef recipe in SurgeryPolicyStorage.AllRecipes)
             {
@@ -104,13 +104,13 @@ namespace PrisonerPanelRethemed.Surgery
             return item.Recipe.LabelCap;
         }
 
-        private static SurgeryOptionEntry CreateEntry(RecipeDef recipe, BodyPartRecord part)
+        private static SurgeryCandidate CreateEntry(RecipeDef recipe, BodyPartRecord part)
         {
             string label = recipe.LabelCap;
             string partLabel = part != null ? part.LabelCap : string.Empty;
             string modName = recipe.modContentPack != null ? recipe.modContentPack.Name : string.Empty;
             string defName = recipe.defName ?? string.Empty;
-            return new SurgeryOptionEntry
+            return new SurgeryCandidate
             {
                 Recipe = recipe,
                 Part = part,
