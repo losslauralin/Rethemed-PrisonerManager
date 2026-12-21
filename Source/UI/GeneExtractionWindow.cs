@@ -454,7 +454,8 @@ namespace PrisonerPanelRethemed.UI
                     on ? CoreWidgets.TextOf(accent) : Theme.TextBright);
             }
 
-            CoreWidgets.LazyTip(rect, () => gene.LabelCap, () => gene.description ?? "");
+            CoreWidgets.LazyTip(rect, () => gene.LabelCap,
+                () => string.IsNullOrEmpty(gene.DescriptionFull) ? (gene.description ?? "") : gene.DescriptionFull);
 
             if (Widgets.ButtonInvisible(rect))
             {
