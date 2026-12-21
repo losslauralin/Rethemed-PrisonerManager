@@ -530,6 +530,19 @@ namespace PrisonerPanelRethemed.Surgery
             List<RecipeFilterItem> items = policy.RecipeFilter.AllowedItems != null
                 ? policy.RecipeFilter.AllowedItems.ToList()
                 : new List<RecipeFilterItem>();
+            bool partial = policy.RecipeFilter.ApplyMode == SurgeryApplyMode.PartialUpdate;
+            List<Bill_Medical> existingBills = null;
+            if (partial)
+            {
+                existingBills = new List<Bill_Medical>();
+                for (int i = 0; i < billStack.Bills.Count; i++)
+                {
+                    if (billStack.Bills[i] is Bill_Medical medical && medical.recipe != null)
+                    {
+                        existingBills.Add(medical);
+                    }
+                }
+            }
             if (policy.RecipeFilter.ApplyMode == SurgeryApplyMode.ReplaceAll)
             {
                 billStack.Clear();
@@ -541,11 +554,6 @@ namespace PrisonerPanelRethemed.Surgery
                 {
                     continue;
                 }
-                if (policy.RecipeFilter.ApplyMode == SurgeryApplyMode.PartialUpdate
-                    && billStack.Bills.Any(bill => bill is Bill_Medical medical && medical.recipe == item.Recipe))
-                {
-                    continue;
-                }
                 if (item.Recipe.targetsBodyPart)
                 {
                     List<BodyPartRecord> selectedParts = item.GetSelectedPartsWithRace(race);
@@ -554,7 +562,8 @@ namespace PrisonerPanelRethemed.Surgery
                         for (int j = 0; j < selectedParts.Count; j++)
                         {
                             BodyPartRecord part = selectedParts[j];
-                            if (part != null && item.Recipe.AvailableOnNow(pawn, part))
+                            if (part != null && item.Recipe.AvailableOnNow(pawn, part)
+                                && !ConsumeExistingBill(existingBills, item.Recipe, part))
                             {
                                 HealthCardUtility.CreateSurgeryBill(pawn, item.Recipe, part);
                             }
@@ -564,17 +573,51 @@ namespace PrisonerPanelRethemed.Surgery
                     IEnumerable<BodyPartRecord> partsToApply = item.Recipe.Worker.GetPartsToApplyOn(pawn, item.Recipe);
                     foreach (BodyPartRecord part in partsToApply)
                     {
-                        if (part != null && item.Recipe.AvailableOnNow(pawn, part))
+                        if (part != null && item.Recipe.AvailableOnNow(pawn, part)
+                            && !ConsumeExistingBill(existingBills, item.Recipe, part))
                         {
                             HealthCardUtility.CreateSurgeryBill(pawn, item.Recipe, part);
                         }
                     }
                 }
-                else
+                else if (!ConsumeExistingBill(existingBills, item.Recipe, null))
                 {
                     HealthCardUtility.CreateSurgeryBill(pawn, item.Recipe, null);
                 }
             }
+        }
+
+        private static bool ConsumeExistingBill(List<Bill_Medical> existingBills, RecipeDef recipe,
+            BodyPartRecord part)
+        {
+            if (existingBills == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < existingBills.Count; i++)
+            {
+                Bill_Medical bill = existingBills[i];
+                if (!ReferenceEquals(bill.recipe, recipe))
+                {
+                    continue;
+                }
+                BodyPartRecord billPart = bill.Part;
+                if (part == null || billPart == null)
+                {
+                    if (part != null || billPart != null)
+                    {
+                        continue;
+                    }
+                }
+                else if (!ReferenceEquals(billPart, part)
+                    && !(billPart.def == part.def && billPart.LabelCap == part.LabelCap))
+                {
+                    continue;
+                }
+                existingBills.RemoveAt(i);
+                return true;
+            }
+            return false;
         }
 
         public void UpdatePawnsWithPolicy(SurgeryPolicy policy)

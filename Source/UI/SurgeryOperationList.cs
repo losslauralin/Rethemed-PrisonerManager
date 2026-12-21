@@ -62,12 +62,13 @@ namespace PrisonerPanelRethemed.UI
         public const string BodyPartSymbol = "@";
         public const string ModSymbol = "#";
 
-        public static bool IsAlreadySelected(RecipeFilter filter, SurgeryCandidate entry, ThingDef race)
+        public static int CountSelected(RecipeFilter filter, SurgeryCandidate entry, ThingDef race)
         {
             if (filter == null || entry == null || entry.Recipe == null || filter.AllowedItems == null)
             {
-                return false;
+                return 0;
             }
+            int count = 0;
             for (int i = 0; i < filter.AllowedItems.Count; i++)
             {
                 RecipeFilterItem item = filter.AllowedItems[i];
@@ -77,7 +78,8 @@ namespace PrisonerPanelRethemed.UI
                 }
                 if (entry.Part == null)
                 {
-                    return true;
+                    count++;
+                    continue;
                 }
                 List<BodyPartRecord> selected = item.GetSelectedPartsWithRace(race);
                 if (selected == null)
@@ -93,15 +95,15 @@ namespace PrisonerPanelRethemed.UI
                     }
                     if (ReferenceEquals(part, entry.Part))
                     {
-                        return true;
+                        count++;
                     }
-                    if (part.def == entry.Part.def && part.LabelCap == entry.Part.LabelCap)
+                    else if (part.def == entry.Part.def && part.LabelCap == entry.Part.LabelCap)
                     {
-                        return true;
+                        count++;
                     }
                 }
             }
-            return false;
+            return count;
         }
 
         public static bool IsSelectedItemValid(RecipeFilterItem item, ThingDef race, out List<BodyPartRecord> parts)

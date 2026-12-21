@@ -1085,9 +1085,10 @@ namespace PrisonerPanelRethemed.UI
             {
                 return;
             }
-            bool alreadySelected = SurgeryOperationList.IsAlreadySelected(filter, entry, race);
-            Color accent = alreadySelected ? Theme.HighlightGreen : Theme.HighlightBlue;
-            float hover = CoreWidgets.Card(rect, on: alreadySelected, accent: accent);
+            int selectedCount = SurgeryOperationList.CountSelected(filter, entry, race);
+            bool selected = selectedCount > 0;
+            Color accent = selected ? Theme.HighlightGreen : Theme.HighlightBlue;
+            float hover = CoreWidgets.Card(rect, on: selected, accent: accent);
 
             Rect iconRect = new Rect(rect.x + 8f, rect.y + 8f, CardIconSize, CardIconSize);
             Texture icon = SurgeryIcons.RecipeIcon(entry.Recipe, entry.Part, out Color iconColor);
@@ -1095,14 +1096,22 @@ namespace PrisonerPanelRethemed.UI
 
             Rect statusRect = new Rect(rect.xMax - 8f - 24f,
                 Mathf.Round(iconRect.center.y - 12f), 24f, 24f);
-            if (alreadySelected)
+            Color plusColor = Color.Lerp(Theme.TextDim, Theme.TextBright, hover);
+            if (selected)
             {
-                CoreWidgets.TickFace(statusRect, true, Theme.HighlightGreen, hover, true);
+                string countText = "×" + selectedCount.ToString();
+                float countWidth = Mathf.Ceil(CoreWidgets.Width(countText, GameFont.Tiny)) + 2f;
+                Rect countRect = new Rect(statusRect.x - 2f - countWidth, statusRect.y, countWidth,
+                    statusRect.height);
+                CoreWidgets.Line(countRect, countText, CoreWidgets.TextOf(accent), GameFont.Tiny,
+                    TextAnchor.MiddleRight);
+                CoreWidgets.DrawIcon(Theme.Centered(statusRect.center, 16f),
+                    CoreWidgets.Icon("plus"), Color.Lerp(Theme.TextBright, CoreWidgets.TextOf(accent), hover));
             }
             else
             {
                 CoreWidgets.DrawIcon(Theme.Centered(statusRect.center, 16f),
-                    CoreWidgets.Icon("plus"), Color.Lerp(Theme.TextDim, Theme.TextBright, hover));
+                    CoreWidgets.Icon("plus"), plusColor);
             }
 
             float textX = rect.x + 8f;
@@ -1112,7 +1121,7 @@ namespace PrisonerPanelRethemed.UI
                 float titleY = iconRect.yMax + 4f;
                 CoreWidgets.Line(new Rect(textX, titleY, textWidth, 20f),
                     entry.Label ?? entry.Recipe.LabelCap.ToString(),
-                    alreadySelected ? CoreWidgets.TextOf(accent) : Theme.TextBright);
+                    selected ? CoreWidgets.TextOf(accent) : Theme.TextBright);
                 string partLabel = entry.PartLabel ?? string.Empty;
                 if (partLabel.Length > 0)
                 {
@@ -1130,7 +1139,7 @@ namespace PrisonerPanelRethemed.UI
             CoreWidgets.LazyTip(rect, () => entry.Label,
                 () => entry.Recipe.description ?? string.Empty);
 
-            if (Widgets.ButtonInvisible(rect) && !alreadySelected)
+            if (Widgets.ButtonInvisible(rect))
             {
                 RecipeFilterItem item = new RecipeFilterItem { Recipe = entry.Recipe };
                 if (entry.Part != null)
