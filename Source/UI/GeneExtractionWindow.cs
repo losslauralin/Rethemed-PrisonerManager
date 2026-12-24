@@ -485,9 +485,14 @@ namespace PrisonerPanelRethemed.UI
             Texture runIcon = running ? CoreWidgets.Icon("pause") : CoreWidgets.Icon("play");
             Texture clearIcon = CoreWidgets.ResetTex;
 
+            bool skipStored = storage.SkipStoredInBank;
+            string skipLabel = "PrisonerPanelRethemed.Gene.SkipStored".Translate();
+            string skipTip = "PrisonerPanelRethemed.Gene.SkipStored.Tip".Translate();
+
             float doneWidth = CoreWidgets.ButtonWidth(doneLabel, false);
             float clearWidth = CoreWidgets.ButtonWidth(clearLabel, true);
             float runWidth = CoreWidgets.ButtonWidth(runLabel, true);
+            float skipWidth = CoreWidgets.ButtonWidth(skipLabel, true);
 
             // 从右往左排布，各按钮宽度由 CoreWidgets.ButtonWidth 量出，互不重叠。
             float cursor = footer.xMax;
@@ -496,6 +501,8 @@ namespace PrisonerPanelRethemed.UI
             Rect clearRect = new Rect(cursor - clearWidth, footer.y, clearWidth, footer.height);
             cursor = clearRect.x - ButtonGap;
             Rect runRect = new Rect(cursor - runWidth, footer.y, runWidth, footer.height);
+            cursor = runRect.x - ButtonGap;
+            Rect skipRect = new Rect(cursor - skipWidth, footer.y, skipWidth, footer.height);
 
             // 状态说明占按钮左侧剩余空间，文字过长时截断并可用 hover 看全文。
             string note;
@@ -513,7 +520,14 @@ namespace PrisonerPanelRethemed.UI
             {
                 note = note + "  " + "PrisonerPanelRethemed.Gene.SelectFirst".Translate();
             }
-            CoreWidgets.FooterNote(footer, footer.x, runRect.x - 10f, note, false);
+            CoreWidgets.FooterNote(footer, footer.x, skipRect.x - 10f, note, false);
+
+            if (CoreWidgets.Button(skipRect, skipLabel, CoreWidgets.CheckTex, Theme.HighlightGreen,
+                    enabled: true, tip: skipTip, on: skipStored))
+            {
+                storage.SetSkipStoredInBank(!skipStored);
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
 
             bool hasSelection = selectedGenes.Count > 0;
             bool runEnabled = running || hasSelection;

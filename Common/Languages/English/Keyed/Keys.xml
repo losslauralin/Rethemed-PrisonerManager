@@ -20,6 +20,8 @@
   <PrisonerPanelRethemed.Gene.SelectedCount>{0} selected</PrisonerPanelRethemed.Gene.SelectedCount>
   <PrisonerPanelRethemed.Gene.SelectedPart>Selected genes</PrisonerPanelRethemed.Gene.SelectedPart>
   <PrisonerPanelRethemed.Gene.SelectFirst>Select at least one gene first.</PrisonerPanelRethemed.Gene.SelectFirst>
+  <PrisonerPanelRethemed.Gene.SkipStored>Skip stored</PrisonerPanelRethemed.Gene.SkipStored>
+  <PrisonerPanelRethemed.Gene.SkipStored.Tip>Skip genes already present in any genepack stored in a gene bank on this map.</PrisonerPanelRethemed.Gene.SkipStored.Tip>
   <PrisonerPanelRethemed.Gene.Start>Start</PrisonerPanelRethemed.Gene.Start>
   <PrisonerPanelRethemed.Gene.Stop>Stop</PrisonerPanelRethemed.Gene.Stop>
   <PrisonerPanelRethemed.Gene.StoppedNote>Stopped, {0} genes in the policy</PrisonerPanelRethemed.Gene.StoppedNote>

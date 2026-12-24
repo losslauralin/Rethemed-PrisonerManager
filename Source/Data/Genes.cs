@@ -11,6 +11,7 @@ namespace PrisonerPanelRethemed.Genes
     {
         private int _dataVersion = 1;
         private bool _isOpen = false;
+        private bool _skipStoredInBank = false;
         private List<GeneDef> _selectedGenes = new List<GeneDef>();
 
         public static GeneExtractionStorage Instance { get; private set; }
@@ -28,6 +29,7 @@ namespace PrisonerPanelRethemed.Genes
         {
             Scribe_Values.Look(ref _dataVersion, "dataVersion", 1);
             Scribe_Values.Look(ref _isOpen, "isOpen", defaultValue: false);
+            Scribe_Values.Look(ref _skipStoredInBank, "skipStoredInBank", defaultValue: false);
             Scribe_Collections.Look(ref _selectedGenes, "selectedGenes", LookMode.Def);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && _selectedGenes == null)
             {
@@ -47,7 +49,20 @@ namespace PrisonerPanelRethemed.Genes
         public void SetSelectedGenes(List<GeneDef> genes)
         {
             _selectedGenes = genes ?? new List<GeneDef>();
+            GeneExtractionService.ResetInterval();
             GeneExtractionService.AssignOne();
+        }
+
+        public bool SkipStoredInBank => _skipStoredInBank;
+
+        public void SetSkipStoredInBank(bool value)
+        {
+            _skipStoredInBank = value;
+            GeneExtractionService.ResetInterval();
+            if (IsOpen())
+            {
+                GeneExtractionService.AssignOne();
+            }
         }
 
         public bool IsOpen()
@@ -58,6 +73,7 @@ namespace PrisonerPanelRethemed.Genes
         public void Open()
         {
             _isOpen = true;
+            GeneExtractionService.ResetInterval();
             GeneExtractionService.AssignOne();
         }
 
@@ -118,6 +134,11 @@ namespace PrisonerPanelRethemed.Genes
 
         public static int CurrentCheckInterval = BaseCheckInterval;
 
+        private static List<ThingDef> genepackContainerDefs;
+        private static Map cachedBankMap;
+        private static int cachedBankFrame = -1;
+        private static HashSet<GeneDef> cachedBankGenes;
+
         public static void ResetInterval()
         {
             CurrentCheckInterval = BaseCheckInterval;
@@ -134,7 +155,89 @@ namespace PrisonerPanelRethemed.Genes
                 .ToList();
         }
 
-        public static bool HasAnyGeneFromList(Pawn pawn, List<GeneDef> targetGenes)
+        private static List<ThingDef> GenepackContainerDefs()
+        {
+            if (genepackContainerDefs == null)
+            {
+                genepackContainerDefs = DefDatabase<ThingDef>.AllDefs
+                    .Where(def => def != null && def.comps != null
+                        && def.comps.Any(comp => comp is CompProperties_GenepackContainer))
+                    .ToList();
+            }
+            return genepackContainerDefs;
+        }
+
+        /// <summary>收集当前地图玩家基因库中任意基因包已包含的基因，按 (map, frame) 做单帧缓存。</summary>
+        public static HashSet<GeneDef> CollectStoredBankGenes(Map map)
+        {
+            if (map == null)
+            {
+                return new HashSet<GeneDef>();
+            }
+            if (cachedBankGenes != null && cachedBankMap == map && cachedBankFrame == Time.frameCount)
+            {
+                return cachedBankGenes;
+            }
+
+            HashSet<GeneDef> storedGenes = new HashSet<GeneDef>();
+            Faction player = Faction.OfPlayer;
+            List<ThingDef> containerDefs = GenepackContainerDefs();
+            for (int i = 0; i < containerDefs.Count; i++)
+            {
+                List<Thing> things = map.listerThings.ThingsOfDef(containerDefs[i]);
+                if (things == null)
+                {
+                    continue;
+                }
+                for (int j = 0; j < things.Count; j++)
+                {
+                    Thing thing = things[j];
+                    if (thing == null || thing.Faction != player)
+                    {
+                        continue;
+                    }
+                    CompGenepackContainer container = (thing as ThingWithComps)?.GetComp<CompGenepackContainer>();
+                    if (container?.innerContainer == null)
+                    {
+                        continue;
+                    }
+                    foreach (Thing item in container.innerContainer)
+                    {
+                        if (!(item is Genepack genepack))
+                        {
+                            continue;
+                        }
+                        List<GeneDef> genes = genepack.GeneSet?.GenesListForReading;
+                        if (genes == null)
+                        {
+                            continue;
+                        }
+                        for (int k = 0; k < genes.Count; k++)
+                        {
+                            if (genes[k] != null)
+                            {
+                                storedGenes.Add(genes[k]);
+                            }
+                        }
+                    }
+                }
+            }
+
+            cachedBankMap = map;
+            cachedBankFrame = Time.frameCount;
+            cachedBankGenes = storedGenes;
+            return storedGenes;
+        }
+
+        public static HashSet<GeneDef> GetStoredBankGenesIfEnabled(Map map)
+        {
+            return GeneExtractionStorage.Instance?.SkipStoredInBank == true
+                ? CollectStoredBankGenes(map)
+                : null;
+        }
+
+        public static bool HasAnyGeneFromList(Pawn pawn, List<GeneDef> targetGenes,
+            HashSet<GeneDef> excludedGenes = null)
         {
             if (pawn?.genes?.GenesListForReading == null || targetGenes == null || targetGenes.Count == 0)
             {
@@ -145,6 +248,10 @@ namespace PrisonerPanelRethemed.Genes
             {
                 Gene gene = pawnGenes[i];
                 if (gene?.def == null)
+                {
+                    continue;
+                }
+                if (excludedGenes != null && excludedGenes.Contains(gene.def))
                 {
                     continue;
                 }
@@ -159,7 +266,8 @@ namespace PrisonerPanelRethemed.Genes
             return false;
         }
 
-        public static List<GeneDef> GetCommonGenes(Pawn pawn, List<GeneDef> targetGenes)
+        public static List<GeneDef> GetCommonGenes(Pawn pawn, List<GeneDef> targetGenes,
+            HashSet<GeneDef> excludedGenes = null)
         {
             List<GeneDef> result = new List<GeneDef>();
             if (pawn?.genes?.GenesListForReading == null || targetGenes == null || targetGenes.Count == 0)
@@ -171,6 +279,10 @@ namespace PrisonerPanelRethemed.Genes
             {
                 Gene gene = pawnGenes[i];
                 if (gene?.def == null)
+                {
+                    continue;
+                }
+                if (excludedGenes != null && excludedGenes.Contains(gene.def))
                 {
                     continue;
                 }
@@ -186,13 +298,14 @@ namespace PrisonerPanelRethemed.Genes
             return result;
         }
 
-        public static bool IsEligibleForExtraction(Pawn pawn, List<GeneDef> selected)
+        public static bool IsEligibleForExtraction(Pawn pawn, List<GeneDef> selected,
+            HashSet<GeneDef> excludedGenes = null)
         {
             if (pawn == null || pawn.Dead || pawn.health?.hediffSet == null)
             {
                 return false;
             }
-            if (!HasAnyGeneFromList(pawn, selected))
+            if (!HasAnyGeneFromList(pawn, selected, excludedGenes))
             {
                 return false;
             }
@@ -231,13 +344,14 @@ namespace PrisonerPanelRethemed.Genes
                 return;
             }
             List<GeneDef> selected = storage.GetSelectedGenes();
+            HashSet<GeneDef> excluded = GetStoredBankGenesIfEnabled(map);
             HashSet<Pawn> assignedPawns = CollectAssignedPawns(map);
             List<Pawn> prisoners = map.mapPawns.PrisonersOfColony
                 .Where(pawn => pawn != null && pawn.Spawned && pawn.IsPrisonerOfColony)
                 .ToList();
             Pawn chosen = prisoners.FirstOrDefault(pawn =>
                 available.CanAcceptPawn(pawn).Accepted
-                && IsEligibleForExtraction(pawn, selected)
+                && IsEligibleForExtraction(pawn, selected, excluded)
                 && !assignedPawns.Contains(pawn));
             if (chosen != null)
             {
@@ -276,6 +390,7 @@ namespace PrisonerPanelRethemed.Genes
                 return false;
             }
             List<GeneDef> selected = storage.GetSelectedGenes();
+            HashSet<GeneDef> excluded = GetStoredBankGenesIfEnabled(map);
             bool anyEligible = false;
             for (int i = 0; i < prisoners.Count; i++)
             {
@@ -284,7 +399,7 @@ namespace PrisonerPanelRethemed.Genes
                 {
                     continue;
                 }
-                if (!IsEligibleForExtraction(pawn, selected))
+                if (!IsEligibleForExtraction(pawn, selected, excluded))
                 {
                     continue;
                 }
@@ -320,8 +435,10 @@ namespace PrisonerPanelRethemed.Genes
             {
                 return 0;
             }
+            HashSet<GeneDef> excluded = GetStoredBankGenesIfEnabled(map);
             return map.mapPawns.PrisonersOfColony.Count(pawn =>
-                pawn != null && pawn.Spawned && pawn.IsPrisonerOfColony && IsEligibleForExtraction(pawn, selected));
+                pawn != null && pawn.Spawned && pawn.IsPrisonerOfColony
+                && IsEligibleForExtraction(pawn, selected, excluded));
         }
 
         public static int CountFreeExtractors(Map map)

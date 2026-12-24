@@ -20,6 +20,8 @@
   <PrisonerPanelRethemed.Gene.SelectedCount>已选 {0} 个</PrisonerPanelRethemed.Gene.SelectedCount>
   <PrisonerPanelRethemed.Gene.SelectedPart>已选基因</PrisonerPanelRethemed.Gene.SelectedPart>
   <PrisonerPanelRethemed.Gene.SelectFirst>请先选择至少一个基因。</PrisonerPanelRethemed.Gene.SelectFirst>
+  <PrisonerPanelRethemed.Gene.SkipStored>跳过已入库</PrisonerPanelRethemed.Gene.SkipStored>
+  <PrisonerPanelRethemed.Gene.SkipStored.Tip>跳过当前地图基因库中任意基因包里已包含的基因，只提取尚未收集的基因。</PrisonerPanelRethemed.Gene.SkipStored.Tip>
   <PrisonerPanelRethemed.Gene.Start>开始</PrisonerPanelRethemed.Gene.Start>
   <PrisonerPanelRethemed.Gene.Stop>停止</PrisonerPanelRethemed.Gene.Stop>
   <PrisonerPanelRethemed.Gene.StoppedNote>已停止，方案中已选 {0} 个基因</PrisonerPanelRethemed.Gene.StoppedNote>

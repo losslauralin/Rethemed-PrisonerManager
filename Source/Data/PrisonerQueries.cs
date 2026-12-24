@@ -267,7 +267,9 @@ namespace PrisonerPanelRethemed
                 return new List<GeneDef>();
             }
             List<GeneDef> selected = GeneExtractionStorage.Instance?.GetSelectedGenes();
-            return GeneExtractionService.GetCommonGenes(pawn, selected);
+            HashSet<GeneDef> excluded = GeneExtractionService.GetStoredBankGenesIfEnabled(
+                pawn?.MapHeld ?? Find.CurrentMap);
+            return GeneExtractionService.GetCommonGenes(pawn, selected, excluded);
         }
 
         public static int MatchedGeneCount(Pawn pawn)
@@ -278,7 +280,9 @@ namespace PrisonerPanelRethemed
         public static bool IsEligibleForExtraction(Pawn pawn)
         {
             List<GeneDef> selected = GeneExtractionStorage.Instance?.GetSelectedGenes();
-            return GeneExtractionService.IsEligibleForExtraction(pawn, selected);
+            HashSet<GeneDef> excluded = GeneExtractionService.GetStoredBankGenesIfEnabled(
+                pawn?.MapHeld ?? Find.CurrentMap);
+            return GeneExtractionService.IsEligibleForExtraction(pawn, selected, excluded);
         }
 
         public static string SurgeryPolicyLabel(Pawn pawn)
