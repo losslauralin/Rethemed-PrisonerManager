@@ -15,8 +15,22 @@ namespace PrisonerPanelRethemed.Patches
     {
         private static readonly FieldInfo PawnField = AccessTools.Field(typeof(Pawn_GuestTracker), "pawn");
 
-        private static void Postfix(Pawn_GuestTracker __instance, Faction newHost, GuestStatus guestStatus)
+        private static void Prefix(Pawn_GuestTracker __instance, Faction newHost, GuestStatus guestStatus, out bool __state)
         {
+            __state = guestStatus == GuestStatus.Prisoner
+                && newHost != null
+                && newHost.IsPlayer
+                && __instance != null
+                && __instance.IsPrisoner
+                && __instance.HostFaction == newHost;
+        }
+
+        private static void Postfix(Pawn_GuestTracker __instance, Faction newHost, GuestStatus guestStatus, bool __state)
+        {
+            if (__state)
+            {
+                return;
+            }
             if (guestStatus != GuestStatus.Prisoner || newHost == null || !newHost.IsPlayer)
             {
                 return;

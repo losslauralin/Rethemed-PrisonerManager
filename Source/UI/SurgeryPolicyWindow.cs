@@ -363,7 +363,6 @@ namespace PrisonerPanelRethemed.UI
             y += buttonHeight + buttonGap;
 
             bool custom = selectedPolicy != null
-                && !storage.IsNonePolicy(selectedPolicy)
                 && !storage.IsClearPolicy(selectedPolicy);
             if (custom)
             {

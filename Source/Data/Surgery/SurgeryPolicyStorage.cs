@@ -641,7 +641,7 @@ namespace PrisonerPanelRethemed.Surgery
                 Pawn pawn = allPawns[i];
                 if (!ShouldApplyPolicy(pawn))
                 {
-                    RemovePawnFromStorage(pawn);
+                    RemovePawn(pawn);
                 }
             }
             NonePolicy.RenamableLabel = "None".Translate();
@@ -651,7 +651,6 @@ namespace PrisonerPanelRethemed.Surgery
                 .ToList();
             for (int i = 0; i < dirty.Count; i++)
             {
-                UpdatePawnsWithPolicy(dirty[i]);
                 dirty[i].ClearDirty();
             }
         }
