@@ -10,11 +10,15 @@
   <PrisonerPanelRethemed.Gene.AvailablePart>Available genes</PrisonerPanelRethemed.Gene.AvailablePart>
   <PrisonerPanelRethemed.Gene.Clear>Clear</PrisonerPanelRethemed.Gene.Clear>
   <PrisonerPanelRethemed.Gene.Done>Done</PrisonerPanelRethemed.Gene.Done>
+  <PrisonerPanelRethemed.Gene.LoadTemplate>Load template</PrisonerPanelRethemed.Gene.LoadTemplate>
+  <PrisonerPanelRethemed.Gene.LoadTemplate.Tip>Load a saved gene extraction template.</PrisonerPanelRethemed.Gene.LoadTemplate.Tip>
   <PrisonerPanelRethemed.Gene.NoBiotech>Biotech is not active in this game, so gene extraction is unavailable.</PrisonerPanelRethemed.Gene.NoBiotech>
   <PrisonerPanelRethemed.Gene.NoGame>Start or load a game first.</PrisonerPanelRethemed.Gene.NoGame>
   <PrisonerPanelRethemed.Gene.NoMatch>No genes match the search.</PrisonerPanelRethemed.Gene.NoMatch>
   <PrisonerPanelRethemed.Gene.NoneSelected>No genes selected yet. Click a gene on the left to add it.</PrisonerPanelRethemed.Gene.NoneSelected>
   <PrisonerPanelRethemed.Gene.RunningNote>{0} matching prisoners, {1} free extractors</PrisonerPanelRethemed.Gene.RunningNote>
+  <PrisonerPanelRethemed.Gene.SaveTemplate>Save template</PrisonerPanelRethemed.Gene.SaveTemplate>
+  <PrisonerPanelRethemed.Gene.SaveTemplate.Tip>Save the selected genes as a reusable template.</PrisonerPanelRethemed.Gene.SaveTemplate.Tip>
   <PrisonerPanelRethemed.Gene.SearchHint>Search genes</PrisonerPanelRethemed.Gene.SearchHint>
   <PrisonerPanelRethemed.Gene.Selected>Selected genes</PrisonerPanelRethemed.Gene.Selected>
   <PrisonerPanelRethemed.Gene.SelectedCount>{0} selected</PrisonerPanelRethemed.Gene.SelectedCount>
@@ -25,6 +29,24 @@
   <PrisonerPanelRethemed.Gene.Start>Start</PrisonerPanelRethemed.Gene.Start>
   <PrisonerPanelRethemed.Gene.Stop>Stop</PrisonerPanelRethemed.Gene.Stop>
   <PrisonerPanelRethemed.Gene.StoppedNote>Stopped, {0} genes in the policy</PrisonerPanelRethemed.Gene.StoppedNote>
+  <PrisonerPanelRethemed.Gene.Templates.Delete>Delete template</PrisonerPanelRethemed.Gene.Templates.Delete>
+  <PrisonerPanelRethemed.Gene.Templates.Delete.Tip>Delete this template from the library.</PrisonerPanelRethemed.Gene.Templates.Delete.Tip>
+  <PrisonerPanelRethemed.Gene.Templates.DeleteConfirm>Delete the template {0}?</PrisonerPanelRethemed.Gene.Templates.DeleteConfirm>
+  <PrisonerPanelRethemed.Gene.Templates.Empty>No templates saved yet.</PrisonerPanelRethemed.Gene.Templates.Empty>
+  <PrisonerPanelRethemed.Gene.Templates.GeneCount>{0} genes</PrisonerPanelRethemed.Gene.Templates.GeneCount>
+  <PrisonerPanelRethemed.Gene.Templates.GenesMissing>{0} genes in the template are missing and were skipped.</PrisonerPanelRethemed.Gene.Templates.GenesMissing>
+  <PrisonerPanelRethemed.Gene.Templates.Load>Load</PrisonerPanelRethemed.Gene.Templates.Load>
+  <PrisonerPanelRethemed.Gene.Templates.Loaded>Loaded template {0}.</PrisonerPanelRethemed.Gene.Templates.Loaded>
+  <PrisonerPanelRethemed.Gene.Templates.LoadFailed>Failed to read the gene extraction template library. Check the log.</PrisonerPanelRethemed.Gene.Templates.LoadFailed>
+  <PrisonerPanelRethemed.Gene.Templates.NameHint>Template name</PrisonerPanelRethemed.Gene.Templates.NameHint>
+  <PrisonerPanelRethemed.Gene.Templates.NeedName>Enter a name for the template first.</PrisonerPanelRethemed.Gene.Templates.NeedName>
+  <PrisonerPanelRethemed.Gene.Templates.Overwrite>Overwrite</PrisonerPanelRethemed.Gene.Templates.Overwrite>
+  <PrisonerPanelRethemed.Gene.Templates.Part>Gene templates</PrisonerPanelRethemed.Gene.Templates.Part>
+  <PrisonerPanelRethemed.Gene.Templates.Save>Save</PrisonerPanelRethemed.Gene.Templates.Save>
+  <PrisonerPanelRethemed.Gene.Templates.Saved>Template saved.</PrisonerPanelRethemed.Gene.Templates.Saved>
+  <PrisonerPanelRethemed.Gene.Templates.SaveFailed>Failed to write the gene extraction template library. Check the log.</PrisonerPanelRethemed.Gene.Templates.SaveFailed>
+  <PrisonerPanelRethemed.Gene.Templates.SearchHint>Search templates</PrisonerPanelRethemed.Gene.Templates.SearchHint>
+  <PrisonerPanelRethemed.Gene.Templates.Title>Gene extraction templates</PrisonerPanelRethemed.Gene.Templates.Title>
   <PrisonerPanelRethemed.Gene.TooNarrow>Widen the window to see the selected genes.</PrisonerPanelRethemed.Gene.TooNarrow>
   <PrisonerPanelRethemed.Gene.WindowTitle>Gene extraction policy</PrisonerPanelRethemed.Gene.WindowTitle>
 

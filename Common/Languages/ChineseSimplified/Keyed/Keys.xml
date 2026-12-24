@@ -10,11 +10,15 @@
   <PrisonerPanelRethemed.Gene.AvailablePart>可选基因</PrisonerPanelRethemed.Gene.AvailablePart>
   <PrisonerPanelRethemed.Gene.Clear>清空</PrisonerPanelRethemed.Gene.Clear>
   <PrisonerPanelRethemed.Gene.Done>完成</PrisonerPanelRethemed.Gene.Done>
+  <PrisonerPanelRethemed.Gene.LoadTemplate>加载模板</PrisonerPanelRethemed.Gene.LoadTemplate>
+  <PrisonerPanelRethemed.Gene.LoadTemplate.Tip>载入已保存的基因提取方案。</PrisonerPanelRethemed.Gene.LoadTemplate.Tip>
   <PrisonerPanelRethemed.Gene.NoBiotech>当前存档没有启用「生物科技」DLC，无法使用基因提取。</PrisonerPanelRethemed.Gene.NoBiotech>
   <PrisonerPanelRethemed.Gene.NoGame>请先开始或载入游戏。</PrisonerPanelRethemed.Gene.NoGame>
   <PrisonerPanelRethemed.Gene.NoMatch>没有匹配的基因。</PrisonerPanelRethemed.Gene.NoMatch>
   <PrisonerPanelRethemed.Gene.NoneSelected>还没有选择基因，点击左侧的基因即可添加。</PrisonerPanelRethemed.Gene.NoneSelected>
   <PrisonerPanelRethemed.Gene.RunningNote>匹配囚犯 {0} 人，空闲提取器 {1} 台</PrisonerPanelRethemed.Gene.RunningNote>
+  <PrisonerPanelRethemed.Gene.SaveTemplate>保存模板</PrisonerPanelRethemed.Gene.SaveTemplate>
+  <PrisonerPanelRethemed.Gene.SaveTemplate.Tip>把已选基因保存为可复用的模板。</PrisonerPanelRethemed.Gene.SaveTemplate.Tip>
   <PrisonerPanelRethemed.Gene.SearchHint>搜索基因</PrisonerPanelRethemed.Gene.SearchHint>
   <PrisonerPanelRethemed.Gene.Selected>已选基因</PrisonerPanelRethemed.Gene.Selected>
   <PrisonerPanelRethemed.Gene.SelectedCount>已选 {0} 个</PrisonerPanelRethemed.Gene.SelectedCount>
@@ -25,6 +29,24 @@
   <PrisonerPanelRethemed.Gene.Start>开始</PrisonerPanelRethemed.Gene.Start>
   <PrisonerPanelRethemed.Gene.Stop>停止</PrisonerPanelRethemed.Gene.Stop>
   <PrisonerPanelRethemed.Gene.StoppedNote>已停止，方案中已选 {0} 个基因</PrisonerPanelRethemed.Gene.StoppedNote>
+  <PrisonerPanelRethemed.Gene.Templates.Delete>删除模板</PrisonerPanelRethemed.Gene.Templates.Delete>
+  <PrisonerPanelRethemed.Gene.Templates.Delete.Tip>从模板库中删除这个模板。</PrisonerPanelRethemed.Gene.Templates.Delete.Tip>
+  <PrisonerPanelRethemed.Gene.Templates.DeleteConfirm>确定删除模板「{0}」？</PrisonerPanelRethemed.Gene.Templates.DeleteConfirm>
+  <PrisonerPanelRethemed.Gene.Templates.Empty>还没有保存的模板。</PrisonerPanelRethemed.Gene.Templates.Empty>
+  <PrisonerPanelRethemed.Gene.Templates.GeneCount>{0} 个基因</PrisonerPanelRethemed.Gene.Templates.GeneCount>
+  <PrisonerPanelRethemed.Gene.Templates.GenesMissing>模板中有 {0} 个基因已不存在，已跳过。</PrisonerPanelRethemed.Gene.Templates.GenesMissing>
+  <PrisonerPanelRethemed.Gene.Templates.Load>加载</PrisonerPanelRethemed.Gene.Templates.Load>
+  <PrisonerPanelRethemed.Gene.Templates.Loaded>已载入模板「{0}」。</PrisonerPanelRethemed.Gene.Templates.Loaded>
+  <PrisonerPanelRethemed.Gene.Templates.LoadFailed>读取基因提取方案库失败，请查看日志。</PrisonerPanelRethemed.Gene.Templates.LoadFailed>
+  <PrisonerPanelRethemed.Gene.Templates.NameHint>模板名称</PrisonerPanelRethemed.Gene.Templates.NameHint>
+  <PrisonerPanelRethemed.Gene.Templates.NeedName>请先输入模板名称。</PrisonerPanelRethemed.Gene.Templates.NeedName>
+  <PrisonerPanelRethemed.Gene.Templates.Overwrite>覆盖</PrisonerPanelRethemed.Gene.Templates.Overwrite>
+  <PrisonerPanelRethemed.Gene.Templates.Part>基因模板</PrisonerPanelRethemed.Gene.Templates.Part>
+  <PrisonerPanelRethemed.Gene.Templates.Save>保存</PrisonerPanelRethemed.Gene.Templates.Save>
+  <PrisonerPanelRethemed.Gene.Templates.Saved>模板已保存。</PrisonerPanelRethemed.Gene.Templates.Saved>
+  <PrisonerPanelRethemed.Gene.Templates.SaveFailed>写入基因提取方案库失败，请查看日志。</PrisonerPanelRethemed.Gene.Templates.SaveFailed>
+  <PrisonerPanelRethemed.Gene.Templates.SearchHint>搜索模板</PrisonerPanelRethemed.Gene.Templates.SearchHint>
+  <PrisonerPanelRethemed.Gene.Templates.Title>基因提取方案模板</PrisonerPanelRethemed.Gene.Templates.Title>
   <PrisonerPanelRethemed.Gene.TooNarrow>把窗口拉宽才能看到已选基因。</PrisonerPanelRethemed.Gene.TooNarrow>
   <PrisonerPanelRethemed.Gene.WindowTitle>基因提取方案</PrisonerPanelRethemed.Gene.WindowTitle>
 
