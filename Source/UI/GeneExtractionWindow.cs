@@ -29,6 +29,8 @@ namespace PrisonerPanelRethemed.UI
         private const float CardGap = 6f;
         private const float ButtonGap = 6f;
         private const float IconSlotSize = 40f;
+        private const float TitleActionSize = 24f;
+        private const float TitleActionGap = 4f;
 
         private readonly Action availablePanelAction;
         private readonly Action selectedPanelAction;
@@ -332,14 +334,85 @@ namespace PrisonerPanelRethemed.UI
         {
             string countLabel = "PrisonerPanelRethemed.Gene.SelectedCount".Translate(selectedGenes.Count);
             float countWidth = CoreWidgets.Width(countLabel, GameFont.Tiny) + 4f;
+            string saveLabel = "PrisonerPanelRethemed.Gene.SaveTemplate".Translate();
+            string saveTip = "PrisonerPanelRethemed.Gene.SaveTemplate.Tip".Translate();
+            string loadLabel = "PrisonerPanelRethemed.Gene.LoadTemplate".Translate();
+            string loadTip = "PrisonerPanelRethemed.Gene.LoadTemplate.Tip".Translate();
+
+            // 标题右侧预留：两枚方案按钮 + 计数，互不重叠，窄面板也不挤占底栏。
+            float toolsWidth = countWidth + 12f + TitleActionSize * 2f;
             Rect titleBar;
             Rect inner = CoreWidgets.Panel(rect, "PrisonerPanelRethemed.Gene.Selected".Translate(),
-                CoreWidgets.Icon("check-circle"), out titleBar, countWidth + 12f);
+                CoreWidgets.Icon("check-circle"), out titleBar, toolsWidth);
 
             Rect countRect = new Rect(titleBar.xMax - 10f - countWidth, titleBar.y, countWidth, titleBar.height);
             CoreWidgets.Line(countRect, countLabel, Theme.TextDim, GameFont.Tiny, TextAnchor.MiddleRight);
 
+            Rect loadRect = CoreWidgets.TitleSlot(titleBar,
+                countRect.x - TitleActionGap, TitleActionSize);
+            Rect saveRect = CoreWidgets.TitleSlot(titleBar,
+                loadRect.x - TitleActionGap, TitleActionSize);
+
+            if (CoreWidgets.IconButton(loadRect, CoreWidgets.FolderTex, loadLabel, loadTip,
+                    false, Theme.HighlightBlue, true, 14f))
+            {
+                Find.WindowStack.Add(new GeneTemplateWindow(null, false, ApplyTemplate, saveMode: false));
+            }
+            if (CoreWidgets.IconButton(saveRect, CoreWidgets.Icon("floppy-disk"), saveLabel, saveTip,
+                    false, Theme.HighlightGreen, true, 14f))
+            {
+                GeneExtractionStorage storage = GeneExtractionStorage.Instance;
+                if (storage != null)
+                {
+                    Find.WindowStack.Add(new GeneTemplateWindow(
+                        new List<GeneDef>(selectedGenes), storage.SkipStoredInBank, null, saveMode: true));
+                }
+            }
+
             DrawGeneGrid(inner, filteredSelected, ref selectedScroll, selectedColumn: true);
+        }
+
+        private void ApplyTemplate(GeneExtractionTemplate template)
+        {
+            if (template == null)
+            {
+                return;
+            }
+            List<GeneDef> resolved = template.ResolveGenes(out int missingCount);
+
+            selectedGenes = new List<GeneDef>();
+            selectedLookup.Clear();
+            for (int i = 0; i < resolved.Count; i++)
+            {
+                GeneDef gene = resolved[i];
+                if (gene == null || selectedLookup.Contains(gene))
+                {
+                    continue;
+                }
+                selectedGenes.Add(gene);
+                selectedLookup.Add(gene);
+            }
+
+            GeneExtractionStorage storage = GeneExtractionStorage.Instance;
+            if (storage != null)
+            {
+                storage.SetSelectedGenes(new List<GeneDef>(resolved));
+                storage.SetSkipStoredInBank(template.skipStoredInBank);
+            }
+
+            availableScroll = Vector2.zero;
+            selectedScroll = Vector2.zero;
+            RefreshFiltered();
+
+            if (missingCount > 0)
+            {
+                Messages.Message(
+                    "PrisonerPanelRethemed.Gene.Templates.GenesMissing".Translate(missingCount),
+                    MessageTypeDefOf.CautionInput, historical: false);
+            }
+            Messages.Message(
+                "PrisonerPanelRethemed.Gene.Templates.Loaded".Translate(template.label ?? string.Empty),
+                MessageTypeDefOf.PositiveEvent, historical: false);
         }
 
         // ------------------------------------------------------------ card grid
