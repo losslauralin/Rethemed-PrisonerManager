@@ -65,6 +65,17 @@ namespace PrisonerPanelRethemed.Genes
             }
         }
 
+        public void ApplyPolicy(List<GeneDef> genes, bool skipStoredInBank)
+        {
+            _selectedGenes = genes ?? new List<GeneDef>();
+            _skipStoredInBank = skipStoredInBank;
+            GeneExtractionService.ResetInterval();
+            if (IsOpen())
+            {
+                GeneExtractionService.AssignOne();
+            }
+        }
+
         public bool IsOpen()
         {
             return _isOpen;

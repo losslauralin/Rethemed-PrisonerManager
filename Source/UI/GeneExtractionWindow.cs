@@ -396,8 +396,7 @@ namespace PrisonerPanelRethemed.UI
             GeneExtractionStorage storage = GeneExtractionStorage.Instance;
             if (storage != null)
             {
-                storage.SetSelectedGenes(new List<GeneDef>(resolved));
-                storage.SetSkipStoredInBank(template.skipStoredInBank);
+                storage.ApplyPolicy(new List<GeneDef>(selectedGenes), template.skipStoredInBank);
             }
 
             availableScroll = Vector2.zero;
