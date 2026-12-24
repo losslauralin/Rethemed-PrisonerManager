@@ -231,13 +231,14 @@ namespace PrisonerPanelRethemed.Genes
                 return;
             }
             List<GeneDef> selected = storage.GetSelectedGenes();
+            HashSet<Pawn> assignedPawns = CollectAssignedPawns(map);
             List<Pawn> prisoners = map.mapPawns.PrisonersOfColony
                 .Where(pawn => pawn != null && pawn.Spawned && pawn.IsPrisonerOfColony)
                 .ToList();
             Pawn chosen = prisoners.FirstOrDefault(pawn =>
                 available.CanAcceptPawn(pawn).Accepted
                 && IsEligibleForExtraction(pawn, selected)
-                && !IsPawnSelectedByOtherExtractor(pawn, extractors));
+                && !assignedPawns.Contains(pawn));
             if (chosen != null)
             {
                 available.SelectedPawn = chosen;
@@ -258,6 +259,7 @@ namespace PrisonerPanelRethemed.Genes
             {
                 return false;
             }
+            HashSet<Pawn> assignedPawns = CollectAssignedPawns(map);
             List<Building_GeneExtractor> extractors = map.listerBuildings
                 .AllBuildingsColonistOfClass<Building_GeneExtractor>()
                 .Where(extractor => extractor != null && !extractor.Working && extractor.PowerOn && extractor.SelectedPawn == null)
@@ -278,6 +280,10 @@ namespace PrisonerPanelRethemed.Genes
             for (int i = 0; i < prisoners.Count; i++)
             {
                 Pawn pawn = prisoners[i];
+                if (assignedPawns.Contains(pawn))
+                {
+                    continue;
+                }
                 if (!IsEligibleForExtraction(pawn, selected))
                 {
                     continue;
@@ -295,6 +301,7 @@ namespace PrisonerPanelRethemed.Genes
                     if (extractor.CanAcceptPawn(pawn).Accepted)
                     {
                         extractor.SelectedPawn = pawn;
+                        assignedPawns.Add(pawn);
                         extractors.RemoveAt(j);
                         break;
                     }
@@ -336,17 +343,21 @@ namespace PrisonerPanelRethemed.Genes
             return map.mapPawns.PrisonersOfColony.Any(pawn => pawn != null && pawn.Spawned && pawn.IsPrisonerOfColony);
         }
 
-        private static bool IsPawnSelectedByOtherExtractor(Pawn pawn, IReadOnlyList<Building_GeneExtractor> extractors)
+        private static HashSet<Pawn> CollectAssignedPawns(Map map)
         {
-            for (int i = 0; i < extractors.Count; i++)
+            HashSet<Pawn> assignedPawns = new HashSet<Pawn>();
+            if (map == null)
             {
-                Building_GeneExtractor extractor = extractors[i];
-                if (extractor != null && extractor.SelectedPawn == pawn)
+                return assignedPawns;
+            }
+            foreach (Building_Enterable enterable in map.listerBuildings.AllBuildingsColonistOfClass<Building_Enterable>())
+            {
+                if (enterable != null && enterable.SelectedPawn != null)
                 {
-                    return true;
+                    assignedPawns.Add(enterable.SelectedPawn);
                 }
             }
-            return false;
+            return assignedPawns;
         }
     }
 }
